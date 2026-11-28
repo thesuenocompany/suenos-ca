@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {loadStockists,createStockistHandler,publicAccounts,renderDirectory,PUBLIC_ACCOUNT_COLUMNS} from '../lib/stockists.mjs';
+import {category,loadStockists,createStockistHandler,publicAccounts,renderDirectory,PUBLIC_ACCOUNT_COLUMNS} from '../lib/stockists.mjs';
 const template=readFileSync('en-ca/find-a-bottle/index.html','utf8');
 const record=(overrides={})=>({id:'test-retailer',name:'Synthetic Test Retailer',type:'Liquor Store',address:'1 Test Street',lat:48,lng:-123,city:'Test City',province:'BC',phone:'250-555-0100',website:'https://example.invalid',logo_url:null,status:'Listed',deleted_at:null,notes:'PRIVATE_SENTINEL',contact:'PRIVATE_SENTINEL',budget_total:777,...overrides});
 const response=(rows,total=rows.length)=>new Response(JSON.stringify(rows),{headers:{'Content-Range':`${rows.length?'0-'+(rows.length-1):'*'}/${total}`}});
@@ -35,7 +35,7 @@ test('public projection strips private fields and unsafe URLs, rejects unknown i
   const s=publicAccounts([record({website:'data:text/html,secret',logo_url:'https://user:pass@example.invalid/logo'})])[0];
   assert.deepEqual(Object.keys(s).sort(),['id','name','type','address','lat','lng','phone','website','logo_url','city','province'].sort());assert.equal(s.website,'');assert.equal(s.logo_url,'');
   assert.throws(()=>publicAccounts([{id:'x',name:'x'}]));assert.throws(()=>publicAccounts([record(),record()]));
-  assert.match(renderDirectory(publicAccounts([record({city:null})]),'2026-11-17T00:00:00Z'),/Other listed retailers/);
+  assert.match(renderDirectory(publicAccounts([record({city:null})]),'2026-11-17T00:00:00Z'),/Retailers without a city label/);
 });
 test('pagination completes deterministically and incomplete/malformed/oversized sources fail',async()=>{
   let calls=0;
@@ -46,4 +46,26 @@ test('pagination completes deterministically and incomplete/malformed/oversized 
 test('timeout, HEAD and unsupported methods behave safely',async()=>{
   await assert.rejects(loadStockists({url:'https://example.invalid',key:'public',timeout:5,fetcher:(_,options)=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(Error('timeout'))))}));
   const h=createStockistHandler({template,load:async()=>[]});assert.equal(await (await h(req('/api/public-stockists','HEAD'))).text(),'');assert.equal((await h(req('/api/public-stockists','POST'))).status,405);
+});
+test('public presentation corrects exact stockists without changing status or addresses', () => {
+  const rows=[
+    record({id:'d196e789-0eb3-4c2d-8b90-1c231bb1ddac',name:'Liquor Plus Nanaimo',type:'Bar'}),
+    record({id:'2ffb8aee-fbb8-4378-b94a-1bbdf3bfa1dd',name:'Par-Tee Putt',type:'Private Liquor Store'}),
+    record({id:'983a2f71-aa17-4694-8412-c3e0a95a94b4',name:'Black Swan Pub & Liquor Store'}),
+    record({id:'lp8mu0rf',name:'Black Swan Pub & Liquor Store',type:'Bar'}),
+    record({id:'qhz31hbf',name:'Blind Bay Village Grocer RAS 602',type:'Other',address:'Blind Bay'}),
+    record({id:'7d4c161d-2b44-466b-b7e5-00a5685ad525',name:'Biltmore Caberet',status:'Not Listed'}),
+    record({id:'other-account',name:'Liquor Plus Nanaimo',type:'Bar'}),
+  ];
+  const stores=publicAccounts(rows);
+  const byId=id=>stores.find(s=>s.id===id);
+  assert.equal(category(byId(rows[0].id)), 'retail');
+  assert.equal(category(byId(rows[1].id)), 'hospitality');
+  assert.equal(byId(rows[2].id).name,'Black Swan Liquor Store');
+  assert.equal(byId(rows[3].id).name,'Black Swan Pub');
+  assert.equal(byId(rows[4].id).address,'Blind Bay');
+  assert.equal(category(byId(rows[4].id)), 'retail');
+  assert.equal(byId(rows[5].id),undefined);
+  assert.equal(category(byId(rows[6].id)), 'hospitality');
+  assert.equal(rows[0].type,'Bar');
 });

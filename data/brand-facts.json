@@ -4,7 +4,8 @@
     "name": "Sueños Tequila",
     "alternateNames": [
       "Suenos Tequila",
-      "Sueños Artisan Tequila"
+      "Sueños Artisan Tequila",
+      "Sueños Bajo La Luna"
     ],
     "entityType": "Canadian-owned tequila brand",
     "tagline": "Paradise Is a State of Sueños",
@@ -31,14 +32,13 @@
       "abv": "40%",
       "bottleSize": "750 mL",
       "distillery": null,
-      "nom": null,
+      "nom": "1632",
       "aging": null,
       "additiveFreeClaim": null
     }
   ],
   "unverifiedDoNotPublish": [
     "Distillery name",
-    "NOM",
     "additive-free status",
     "awards",
     "pricing",

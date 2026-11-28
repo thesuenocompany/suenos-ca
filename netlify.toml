@@ -119,3 +119,15 @@ force = true
   to = "/en-ca/contests/contest/index.html?slug=:slug"
   status = 200
   force = true
+
+
+# The embeddable widget is not a search landing page; keep it crawlable for noindex.
+[[headers]]
+  for = "/locator"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/locator/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"

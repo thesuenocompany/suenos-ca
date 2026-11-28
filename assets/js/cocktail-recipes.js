@@ -35,7 +35,8 @@
     const url=absolute(pathFor(recipe));
     const otherUrl=absolute(pathFor(recipe,isSpanish?'en':'es'));
     const image=absolute(recipe.image);
-    document.title=data.pageTitle||data.name;
+    const title=String(data.pageTitle||data.name).replace(/\s*[|–-]\s*Sue[nñ]os(?: Tequila| Blanco)?\s*$/i,'')+' | Sueños Tequila';
+    document.title=title;
     setMeta('meta[name="description"]','content',data.metaDescription||data.intro);
     setMeta('meta[name="robots"]','content','index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
     setMeta('link[rel="canonical"]','href',url);
@@ -78,13 +79,13 @@
     const brandId='https://suenos.ca/#brand';
     const websiteId='https://suenos.ca/#website';
     const foundation=retained.length?retained:[
-      {'@type':'Organization','@id':organizationId,name:'Sueños Tequila',alternateName:['Suenos Tequila','Sueños Artisan Tequila'],url:'https://suenos.ca/en-ca/',logo:{'@type':'ImageObject',url:'https://suenos.ca/assets/images/logo.webp'},email:'sales@suenos.ca',founder:{'@id':'https://suenos.ca/#gord-erickson'},foundingLocation:{'@type':'Place',name:'British Columbia, Canada',address:{'@type':'PostalAddress',addressRegion:'British Columbia',addressCountry:'CA'}},sameAs:['https://www.instagram.com/suenostequila','https://www.facebook.com/suenostequila/'],owns:{'@id':brandId}},
+      {'@type':'Organization','@id':organizationId,name:'Sueños Artisan Tequila',alternateName:['Sueños Tequila','Suenos Tequila','Sueños Bajo La Luna'],url:'https://suenos.ca',subjectOf:{'@type':'WebPage',url:'https://www.suenocompany.com/brands'},logo:{'@type':'ImageObject',url:'https://suenos.ca/assets/images/logo.webp'},email:'sales@suenos.ca',founder:{'@id':'https://suenos.ca/#gord-erickson'},foundingLocation:{'@type':'Place',name:'British Columbia, Canada',address:{'@type':'PostalAddress',addressRegion:'British Columbia',addressCountry:'CA'}},sameAs:['https://www.instagram.com/suenostequila','https://www.facebook.com/suenostequila/'],owns:{'@id':brandId}},
       {'@type':'Person','@id':'https://suenos.ca/#gord-erickson',name:'Gord Erickson',url:'https://www.gorderickson.com/',founderOf:{'@id':organizationId}},
-      {'@type':'Brand','@id':brandId,name:'Sueños Tequila',alternateName:['Suenos Tequila','Sueños Artisan Tequila'],slogan:'Paradise Is a State of Sueños',logo:'https://suenos.ca/assets/images/logo.webp',url:'https://suenos.ca/en-ca/'},
+      {'@type':'Brand','@id':brandId,name:'Sueños Tequila',alternateName:['Sueños Artisan Tequila','Suenos Tequila','Sueños Bajo La Luna'],slogan:'Paradise Is a State of Sueños',logo:'https://suenos.ca/assets/images/logo.webp',url:'https://suenos.ca/en-ca/'},
       {'@type':'WebSite','@id':websiteId,url:'https://suenos.ca/',name:'Sueños Tequila',alternateName:'Suenos Tequila',publisher:{'@id':organizationId},inLanguage:['en-CA','es-MX']}
     ];
     const minutes=Number.parseInt(String(data.time||'').match(/\d+/)?.[0]||'',10);
-    const webPage={'@type':'WebPage','@id':`${url}#webpage`,url,name:data.pageTitle||data.name,description:data.metaDescription||data.intro,isPartOf:{'@id':websiteId},about:{'@id':brandId},publisher:{'@id':organizationId},inLanguage:isSpanish?'es-MX':'en-CA',dateModified:data.lastReviewed,breadcrumb:{'@id':`${url}#breadcrumb`},mainEntity:{'@id':`${url}#recipe`}};
+    const webPage={'@type':'WebPage','@id':`${url}#webpage`,url,name:title,description:data.metaDescription||data.intro,isPartOf:{'@id':websiteId},about:{'@id':brandId},publisher:{'@id':organizationId},inLanguage:isSpanish?'es-MX':'en-CA',dateModified:data.lastReviewed,breadcrumb:{'@id':`${url}#breadcrumb`},mainEntity:{'@id':`${url}#recipe`}};
     const breadcrumb={'@type':'BreadcrumbList','@id':`${url}#breadcrumb`,itemListElement:[
       {'@type':'ListItem',position:1,name:isSpanish?'Inicio':'Home',item:absolute(isSpanish?'/es-mx/':'/en-ca/')},
       {'@type':'ListItem',position:2,name:isSpanish?'Cócteles':'Cocktails',item:absolute(base)},

@@ -30,3 +30,35 @@ test('finder retains its interactive map and bundles both server-rendering templ
   assert.match(current,/fetch\('\/api\/public-stockists'/);
   assert.match(read('netlify.toml'),/\[functions.public-stockists\]\s+included_files = \["en-ca\/find-a-bottle\/index.html", "locator\/index.html"\]/);
 });
+test('sitemap contains only self-canonical index targets with reciprocal alternates', () => {
+  const xml=read('sitemap.xml');
+  const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  const byUrl=new Map(entries.map(([,entry])=>[entry.match(/<loc>(.*?)<\/loc>/)[1],entry]));
+  const prop=(tag,key)=>tag.match(new RegExp('\\b'+key+'="([^"]+)"'))?.[1];
+  assert.equal(byUrl.size,entries.length);
+  assert.equal([...byUrl.keys()].filter(u=>/\/(?:cocktails|cocteles)\/[^/]+\/$/.test(u)).length,22);
+  for(const [url,entry] of byUrl) {
+    const route=new URL(url);
+    assert.equal(route.origin,'https://suenos.ca');
+    assert.notEqual(route.pathname,'/');
+    assert.doesNotMatch(route.pathname,/\/locator\/|\/recipe\//);
+    const s=read(route.pathname.slice(1)+'index.html');
+    const tags=[...s.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);
+    assert.deepEqual(tags.filter(tag=>prop(tag,'rel')==='canonical').map(tag=>prop(tag,'href')),[url]);
+    assert.doesNotMatch(s,/<meta[^>]*noindex/);
+    assert.match(s,/<title>[^<]+ \| Sueños Tequila<\/title>/);
+    const alternates=text=>Object.fromEntries([...text.matchAll(/<(?:xhtml:)?link[^>]*hreflang[^>]*>/gi)].map(([tag])=>[prop(tag,'hreflang'),prop(tag,'href')]));
+    const alts=alternates(entry);
+    assert.deepEqual(alts,alternates(s));
+    for(const other of Object.values(alts)) assert.deepEqual(alternates(byUrl.get(other)),alts,other);
+    const graphs=[...s.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map(([,json])=>JSON.parse(json));
+    assert.ok(graphs.some(g=>g['@graph']?.some(entity=>entity['@type']==='Organization')));
+    if (/\/(?:cocktails|cocteles)\/[^/]+\/$/.test(route.pathname)) {
+      assert.ok(graphs.some(g=>g['@graph']?.some(entity=>entity['@type']==='Recipe'&&entity.recipeIngredient.length&&entity.recipeInstructions.length&&entity.image.length)));
+    }
+  }
+  assert.match(read('locator/index.html'),/<meta name="robots" content="noindex, follow">/);
+  assert.match(read('netlify.toml'),/for = "\/locator\/\*"[\s\S]*?X-Robots-Tag = "noindex, follow"/);
+  assert.doesNotMatch(read('robots.txt'),/^Disallow:\s+\/locator/m);
+  assert.match(read('en-ca/find-a-bottle/index.html'),/<details[^>]+stockist-list-fallback[^>]*>[\s\S]*?<!-- stockists:start -->[\s\S]*?<!-- stockists:end --><\/details>/);
+});
