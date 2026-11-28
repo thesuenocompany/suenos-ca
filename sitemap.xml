@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://suenos.ca/en-ca/our-story/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/our-story/" />
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/nuestra-historia/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/our-story/" />
@@ -157,6 +157,8 @@
 <url>
     <loc>https://suenos.ca/en-ca/trade/</loc>
     <lastmod>2026-07-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/trade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/trade/" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -201,5 +203,159 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/tequila-guide/what-does-100-percent-agave-mean/" />
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/guia-del-tequila/que-significa-100-por-ciento-de-agave/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/tequila-guide/what-does-100-percent-agave-mean/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/cantarito/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/cantarito/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/cantarito/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/cantarito/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/don-terry/</loc>
+    <lastmod>2026-07-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/don-terry/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/don-terry/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/don-terry/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/el-diablo/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/el-diablo/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/el-diablo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/el-diablo/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/jalisco-haze/</loc>
+    <lastmod>2026-07-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/jalisco-haze/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/jalisco-haze/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/jalisco-haze/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/matador/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/matador/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/matador/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/matador/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/mexican-mule/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/mexican-mule/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/mexican-mule/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/mexican-mule/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/paloma-del-sueno/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/paloma-del-sueno/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/paloma-del-sueno/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/paloma-del-sueno/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/ranch-water/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/ranch-water/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/ranch-water/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/ranch-water/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/suenos-margarita/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/suenos-margarita/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/suenos-margarita/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/suenos-margarita/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/tequila-old-fashioned/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/tequila-old-fashioned/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/tequila-old-fashioned/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/tequila-old-fashioned/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/en-ca/cocktails/tequila-sunrise/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/tequila-sunrise/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/tequila-sunrise/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/tequila-sunrise/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/cantarito/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/cantarito/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/cantarito/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/cantarito/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/don-terry/</loc>
+    <lastmod>2026-07-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/don-terry/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/don-terry/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/don-terry/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/el-diablo/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/el-diablo/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/el-diablo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/el-diablo/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/jalisco-haze/</loc>
+    <lastmod>2026-07-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/jalisco-haze/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/jalisco-haze/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/jalisco-haze/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/matador/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/matador/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/matador/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/matador/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/mexican-mule/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/mexican-mule/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/mexican-mule/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/mexican-mule/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/paloma-del-sueno/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/paloma-del-sueno/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/paloma-del-sueno/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/paloma-del-sueno/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/ranch-water/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/ranch-water/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/ranch-water/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/ranch-water/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/suenos-margarita/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/suenos-margarita/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/suenos-margarita/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/suenos-margarita/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/tequila-old-fashioned/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/tequila-old-fashioned/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/tequila-old-fashioned/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/tequila-old-fashioned/" />
+  </url>
+  <url>
+    <loc>https://suenos.ca/es-mx/cocteles/tequila-sunrise/</loc>
+    <lastmod>2026-07-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://suenos.ca/en-ca/cocktails/tequila-sunrise/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://suenos.ca/es-mx/cocteles/tequila-sunrise/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suenos.ca/en-ca/cocktails/tequila-sunrise/" />
   </url>
 </urlset>

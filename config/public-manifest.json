@@ -619,7 +619,7 @@
     },
     {
       "path": "assets/js/cocktail-recipes.js",
-      "sha256": "c4719d8482aeafd66480f17085041da3bea954fb72bb39086a9207ab557255d7"
+      "sha256": "7f81c0db7f7875096ec684a694d3e954da6579a254fa1d83953d0c053b52e496"
     },
     {
       "path": "assets/js/consent-bootstrap.js",
@@ -799,43 +799,43 @@
     },
     {
       "path": "data/brand-facts.json",
-      "sha256": "2d06c08f6244b4793f7fa663ba9e21cb2f42b339c86d82b637ed46c4f2fb890f"
+      "sha256": "486024367959992a0cebbb134a39ee2bb154828b9fdf43f87ad8650687511213"
     },
     {
       "path": "en-ca/cocktails/cantarito/index.html",
-      "sha256": "dcd71b0fc42c91e99b26c5da26a6646af5c03c906c44c0ffcc48d953d1d78a0e"
+      "sha256": "138bff097737c05b50630ebaa87256dca1e82d1ab2623d7fc68bf5b28e08d17e"
     },
     {
       "path": "en-ca/cocktails/don-terry/index.html",
-      "sha256": "c161d9b372110940d7a7929943490ebe725d348565854b615c12b0a2d7429903"
+      "sha256": "01ad888c203a72213abf8acc7e9b2c60de18073ce6e72c9649e2461b36119097"
     },
     {
       "path": "en-ca/cocktails/el-diablo/index.html",
-      "sha256": "e35fd7ee7185008e3db91e504ad45915335f923508b134572fecf93b11691e12"
+      "sha256": "d9fb7daa634aeb253c0d99fe3d6a9bc1a0f1dc5858cd1da3fde0bd4c7d91a8cb"
     },
     {
       "path": "en-ca/cocktails/index.html",
-      "sha256": "d79f3c8ae57761d5043ea416875ea8325f40567fa20e6c79d023d09aa99fcee6"
+      "sha256": "00ef92e409df5bf9051aad4dbd329dbdc0cd3801581f9651346a11b0783547b5"
     },
     {
       "path": "en-ca/cocktails/jalisco-haze/index.html",
-      "sha256": "7a701a9daed59c3c6d7e51ddf652aed437f7156194f936ae31baafdb74c1a0b8"
+      "sha256": "ac5acc688268121c71844736fb76a96caaf8e379f0d1469581f9063d7943aef3"
     },
     {
       "path": "en-ca/cocktails/matador/index.html",
-      "sha256": "9e05092e54e588494982e7b39974b3521fd423cf221f492dffb5f90c15408672"
+      "sha256": "969ff0aae1ed6c0b8e8d0eea72e7f8a54d94178d415bc9595d0408af10aa56b4"
     },
     {
       "path": "en-ca/cocktails/mexican-mule/index.html",
-      "sha256": "2793b13b59e4036d875175556375463b2b1bae62532b90d3dd9151921c039da2"
+      "sha256": "df81d3f984784c906324b0c249052befcd639eb14e7afef0702ed8257105e05b"
     },
     {
       "path": "en-ca/cocktails/paloma-del-sueno/index.html",
-      "sha256": "2b492df0a7fee8332c8fea037fd3ebf59a881f9dbde8131940d05c1f8f2ca285"
+      "sha256": "2d44a902a4922afe1665008e4a8f9b1af7420568f9009ca7f9373e6bfe1200b8"
     },
     {
       "path": "en-ca/cocktails/ranch-water/index.html",
-      "sha256": "2fe7c2e69cf2d9c52c70349fd5b8b761c816f53190814233b3f81310398fdbef"
+      "sha256": "1a2f3cade18407ef1f7a433f1c4c8f20818eba5f29af7a67e5a38b06f0a44bfe"
     },
     {
       "path": "en-ca/cocktails/recipe/index.html",
@@ -843,19 +843,19 @@
     },
     {
       "path": "en-ca/cocktails/suenos-margarita/index.html",
-      "sha256": "aee7f47d2d2b457d0481a6b512835437ea4286484f94c5cdf3fb5e06ce14c70b"
+      "sha256": "2f9ffdd194e610f89527e1e06cc8f275ea8a3dcba0e9d7d388da0d88a0a2e3cc"
     },
     {
       "path": "en-ca/cocktails/tequila-old-fashioned/index.html",
-      "sha256": "e34c30a534fdbd4e0500948d98d90baceac805479d412fdc707774b9bf5b9947"
+      "sha256": "aeddb48c08a1be2269d0b5af933b49ba609ec710c1fafbeb7ab81efc7926cd5a"
     },
     {
       "path": "en-ca/cocktails/tequila-sunrise/index.html",
-      "sha256": "5b0a561780e661a7ac8179c4b157bd87d7ce0651b009b14d939314b4a1b57c60"
+      "sha256": "bec9112de1a661f27c428dc7b7c1720b2a4880e17b0320eb3f33a00513733671"
     },
     {
       "path": "en-ca/contact/index.html",
-      "sha256": "bf6174c6f94fddbb499fb452baf8756aee0d8e2e0deb98e49d44b0485a3b7b8f"
+      "sha256": "772f99b52a49679ffdb0f9ba67fd1529b4f9b25b79b98162093cb1a53c2eba35"
     },
     {
       "path": "en-ca/contests/contest/index.html",
@@ -867,79 +867,79 @@
     },
     {
       "path": "en-ca/don-terry-hotline/index.html",
-      "sha256": "93032671dc673cbb274071267d76b88a871ae1e422f7c7b6f40aae24d6edc1a9"
+      "sha256": "a6f9e6dae8c5d677d8abb8ca49f0dcefbf0f794368ac48a82e1ba33a2be200a2"
     },
     {
       "path": "en-ca/faq/index.html",
-      "sha256": "a4a6dd1c675ae8d8bff9c68001ec29814a1b120a5df74bd08b67a54122b32945"
+      "sha256": "7acb7634a9011ed6f3edb88e246b7f8b679c348a0ffe1e51b2138b92bfe41fff"
     },
     {
       "path": "en-ca/find-a-bottle/index.html",
-      "sha256": "195a4f60ea9a541d9761ae7b31c935cc1c6dde0e6f9a8e920fb99a41f182f2d6"
+      "sha256": "7abf58bf7cb30f4e6ffda1508de573f2625041507225e6a93e4a4c707549d8e1"
     },
     {
       "path": "en-ca/how-its-made/index.html",
-      "sha256": "9cb179734d0ab6c312d5303a336d41a66a32e0c6d7c01c9819f8da6debcbb29b"
+      "sha256": "2577343256e1f5e5a3ade34f843a1c101c68345a095378e84209547babf5f2b1"
     },
     {
       "path": "en-ca/index.html",
-      "sha256": "37af1fd891f6a8c00e421a46d312394a71a46e1b79249c0d7e3c45453e965320"
+      "sha256": "415ab9e25bfe65eba24ff1f7892ef36b402fbac8202fbf0f1890a69513667bf4"
     },
     {
       "path": "en-ca/our-story/index.html",
-      "sha256": "d996fddfa4fb5f97d774319ab520b966e0184d7447e4706dbfd6ec89f6a3a98c"
+      "sha256": "f7194546cba6f80372a68f5d24fb7ebb11f6635525e3f840988c679822b63eb3"
     },
     {
       "path": "en-ca/our-tequila/index.html",
-      "sha256": "f52c3f07ccc3fdd6a5ea29b7bfc5b1eb7cc5c00e3db124e0523a1d83d225d415"
+      "sha256": "b563b0e382795c4118c8d49b83f2509b2435d6e9ae6c00b4324790b3b6f460a9"
     },
     {
       "path": "en-ca/privacy-policy/index.html",
-      "sha256": "9f041a5da060ab0db90eec5877dc3b3148a34823c1c16011f99773ab9b65ce86"
+      "sha256": "5bef11ba2cd2ec917b0bc9061054ceeec0466144d36879e7afcba6b3c44ab7a2"
     },
     {
       "path": "en-ca/responsible-enjoyment/index.html",
-      "sha256": "2ceb816f2c5e73a382221de78fc1cc3e33307887c3b329f00dd868c5fc656b20"
+      "sha256": "1e1b9c91f53fc90a0747d038cdb40222d4998e21c1812a785352e6ad4d56ee14"
     },
     {
       "path": "en-ca/trade/index.html",
-      "sha256": "9f58b60ab78ff273e75fc69890d2fbd0e45607c3e89d2463dabb1e22d3d38cc0"
+      "sha256": "b0ba36d2ab19a8082792f725cacd7bca17c55a8b129c4072aaa1f7098f1497ec"
     },
     {
       "path": "es-mx/cocteles/cantarito/index.html",
-      "sha256": "6660f420280e51f794eb539a8465edb213ffac5895bb50edd8bfb90c6d44ceda"
+      "sha256": "b5f3f9586892be3a2284c148a149f5d14a074d0105d9a92726f04e58fc20dadb"
     },
     {
       "path": "es-mx/cocteles/don-terry/index.html",
-      "sha256": "9cd3e77b6cfe242019e4ae5a4c50a91706cc5e2f6e214dd3bedf6df5e38b66d1"
+      "sha256": "92a5a03c80482aac64bc36739404544f9c2efda73296bf142b7fc0f28bd4a23c"
     },
     {
       "path": "es-mx/cocteles/el-diablo/index.html",
-      "sha256": "8c15191be2e42bb9a4e5f067536aa8ff39ecb688255737684619eb0700df256c"
+      "sha256": "cf509b2e92c853d0f99dfc38d70f80cbb53c489f6fd7afdcf55a462eb8a8cb46"
     },
     {
       "path": "es-mx/cocteles/index.html",
-      "sha256": "12daf31f89c3ff9223d21215bfddac320c9b60f41e217aa26e04d7da28096fe4"
+      "sha256": "bcc5a041991b914684724f2ab92a370a1d0901318693ea6d2004b492a6d76b93"
     },
     {
       "path": "es-mx/cocteles/jalisco-haze/index.html",
-      "sha256": "ea203c7f2b1e3b58b2e6d99db689bd62a40ae312a1b935c07d51ab419d3ecd84"
+      "sha256": "9146749acad1bae700b740ac21071b5a6086261c0bef2ffc35a0bfd7134d7894"
     },
     {
       "path": "es-mx/cocteles/matador/index.html",
-      "sha256": "7a0b646f4555112059bc97ca257d2aa10f685414d1543a0881617c59b0ef5353"
+      "sha256": "065a4e5bd9a85dc83de888547e1c57dade0d5f9ed9fa466cf4dc928e26559f98"
     },
     {
       "path": "es-mx/cocteles/mexican-mule/index.html",
-      "sha256": "1576976d931cb55ee8cba709f409604016c7c4a7343c254bb83aee8cafe35168"
+      "sha256": "f997d2d9245bf296b5a8e3afb8a926c368bc7f68a8fa25038788d8a51136d89a"
     },
     {
       "path": "es-mx/cocteles/paloma-del-sueno/index.html",
-      "sha256": "56eb361109a04d2d25fc4d15fdb7a88fccbf96d76a746a644c292d522ff155cf"
+      "sha256": "aefd82022481615f960220d465234135c9ef415e80903594e75812dc329f42ff"
     },
     {
       "path": "es-mx/cocteles/ranch-water/index.html",
-      "sha256": "df60b3f10719d213b5483b145eeb352ad93b8875076eb46d03582d3c0e9a92ce"
+      "sha256": "5a0ffac9f180b607a4f261e3351a09b8f37db6eeea272ad7eadbcd5356444a9e"
     },
     {
       "path": "es-mx/cocteles/recipe/index.html",
@@ -947,55 +947,55 @@
     },
     {
       "path": "es-mx/cocteles/suenos-margarita/index.html",
-      "sha256": "e05b0c73a751127ae962fd1c1ef47360e34392ae295ea852d1404366da79e255"
+      "sha256": "fc5d02b52f6760586c1c9888dedaee3cc23a96e1be597b379f450d4464113bc0"
     },
     {
       "path": "es-mx/cocteles/tequila-old-fashioned/index.html",
-      "sha256": "07688a01b5bcb51b51cbccf8ae595deca217418b195431de64dde41b446da687"
+      "sha256": "cb651a09cc734ae5692d191977432c0e85356a029f37ed442c033b671c74185e"
     },
     {
       "path": "es-mx/cocteles/tequila-sunrise/index.html",
-      "sha256": "17d4839698baf73c41d0ad1cc0b5ed48a226d6b673b4dfb004b678059cfeb460"
+      "sha256": "65ba053173548f0059d05f2b4601d1d073674c57ae39afdf9d63f6db241f1db4"
     },
     {
       "path": "es-mx/como-se-hace/index.html",
-      "sha256": "5e2ae2c6987170c121ac9fac140a329962d18ad4665df4379a5792566ef0bccd"
+      "sha256": "eb15ed30b1e1b5f401ec8cfb30a1863ea81995fbcee8c53bd42d387b97f3b689"
     },
     {
       "path": "es-mx/consumo-responsable/index.html",
-      "sha256": "0f8513ad114c69f24b01b0000ed9f5ffa7c156ee805a83c0abcc53602dad95b4"
+      "sha256": "22411136a4875ec7557b2922812ff186514f57b1a73fb3891395a246a9641952"
     },
     {
       "path": "es-mx/contacto/index.html",
-      "sha256": "d7d36c94bac629672b9673ee94b1b27502db73fad13cae9223f066c134c56c94"
+      "sha256": "52c4530e869fc1a6a068444ca761c3d03af3a65499284433d79bfd3f311562f2"
     },
     {
       "path": "es-mx/encuentra-una-botella/index.html",
-      "sha256": "850cc8a6a0939b8ee22f41f49f3fc35e2e98afddf38b4c42b942cb396ece0d06"
+      "sha256": "0cbef8d2a16d7c7e4b83900f81380a96f969e7125d3ba5f0310a66b3a8608e2a"
     },
     {
       "path": "es-mx/index.html",
-      "sha256": "0a032945b8ba794f5387f76f4809de60318aa3a1a9739f6d2dc09739ac41cb4d"
+      "sha256": "677b13e72732c84348bb3cdd6361e1c24408d7883c2b23172ec18077b43c963e"
     },
     {
       "path": "es-mx/linea-don-terry/index.html",
-      "sha256": "4b47dc1566db4798b601b8af4b2e67922e279fe128d148c767b0def48b7243c5"
+      "sha256": "3e02d8d15f50a9738f00512e02d76f8a3e5519e24299546b67a4c068f81ffa0e"
     },
     {
       "path": "es-mx/nuestra-historia/index.html",
-      "sha256": "d945077451b635067e50c61e4c8ee50103d9f7c5a729e43c2cf55201b8a36054"
+      "sha256": "8971770d084d6a41ec0a0a19cb2519213bfdd1931a802b3ab001ce120302588a"
     },
     {
       "path": "es-mx/nuestro-tequila/index.html",
-      "sha256": "f2f773236b1e6c9e21dab7b5e071253c75e9054f187f33048bec3e96fa961d9f"
+      "sha256": "27c4b5452bc59910e19833cbf42dc2187d99dcd42f88a5a19e1c26d598a46bc1"
     },
     {
       "path": "es-mx/politica-de-privacidad/index.html",
-      "sha256": "0ee6022467b80f349aff4764542b02005ba050e801e6f1919119647a94aa41ca"
+      "sha256": "91693f5870064656e33bf45f935491a0f9ea0ede1e5f858c21cd9339d8363671"
     },
     {
       "path": "es-mx/preguntas-frecuentes/index.html",
-      "sha256": "cb4ebf267349248ae2e24275b3345f024dddefbc1f2e90ce8c8a928e031eabba"
+      "sha256": "2952221fdb65b07d80f48d33efc5b5edc81c91098aa0139fe2575bc38df8cfb3"
     },
     {
       "path": "favicon.ico",
@@ -1019,7 +1019,7 @@
     },
     {
       "path": "locator/index.html",
-      "sha256": "48ae47eb10de8b00f257f664dc8f017954ed2ff0957bc05ecd36ed626569fc56"
+      "sha256": "07e7469e634354669f9ca2be4288cac8b666e9405623d8a3a43b7828589e0ac3"
     },
     {
       "path": "reposado-test.png",
@@ -1035,7 +1035,7 @@
     },
     {
       "path": "sitemap.xml",
-      "sha256": "b1b1f3651411734db66065f9afe408ca4a96a1a2ed6aa1a5bbeae437c6879220"
+      "sha256": "47c306d030c4b9aa1c3f5ecce241215b0700778ce2167d2c54e0c70e75ebb8dd"
     },
     {
       "path": "where-next/index.html",
@@ -1051,27 +1051,27 @@
     },
     {
       "path": "en-ca/tequila-guide/index.html",
-      "sha256": "9ea9a1fc7ef7cd76348c85d766fd89dd20977487713bc45fa679c7f98d37b060"
+      "sha256": "aac401b5a943b40dd65198b2ffd1ae5857615033c5b8824732641184525b6fb0"
     },
     {
       "path": "en-ca/tequila-guide/blanco-vs-reposado-vs-anejo/index.html",
-      "sha256": "83bb033a0a5352388e1fe56ef0be056f080203dcc774673698e833f64770eaff"
+      "sha256": "4ce89fd141b20a87e04dab31401fda39b9fcf5864fbf1c24b0986c6042c06bfc"
     },
     {
       "path": "en-ca/tequila-guide/what-does-100-percent-agave-mean/index.html",
-      "sha256": "c91010bdfa7b620efeae07d6ab02bd610ebdc58e007b3851dbe0cc039baf36d2"
+      "sha256": "bb24a6088c5c7591cdbe99cdccfbe63de38137644e177945ea290123482a7a19"
     },
     {
       "path": "es-mx/guia-del-tequila/index.html",
-      "sha256": "b5ec861d36bf842202105b7323e1f444f897dcf891db068b169f47f2e63201cc"
+      "sha256": "dd1002597be77ea4526f4635eaee395b84e96656c5d522d8aab4077527b13b55"
     },
     {
       "path": "es-mx/guia-del-tequila/blanco-reposado-y-anejo/index.html",
-      "sha256": "64929f4d4b3dcddf1ee8396c55bc78d10008f69090587ef293e73c96ca8b996b"
+      "sha256": "384648c98b2d760dc7661f3c6332c1d95324eccffdaa8b01c65b067c549967bb"
     },
     {
       "path": "es-mx/guia-del-tequila/que-significa-100-por-ciento-de-agave/index.html",
-      "sha256": "a9a301792d54dec915c71b2bedf825ed97357f5b269631f0e513b3beae4f7f6d"
+      "sha256": "80ede2c255b47e4a091703cca22ff3ef3386ecdf23132139a43045c433e76a72"
     },
     {
       "path": "assets/css/tequila-guide.css",
