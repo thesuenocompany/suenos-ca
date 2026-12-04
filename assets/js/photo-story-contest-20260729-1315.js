@@ -11,12 +11,8 @@ const finalHero=ASSET+'sunfest-contest-hero-final.png';
 const mobileHero=ASSET+'sunfest-contest-hero-mobile.png';
 const TURNSTILE_SITE_KEY='0x4AAAAAAD9MP21ca7C8BGsS';
 const prizePanel=ASSET+'prize-panel-premium.png';
-const MAILCHIMP_ACTION='https://canooligans.us8.list-manage.com/subscribe/post?u=54180635caa88c03ba452c3bc&id=db7e420555&f_id=00f530e3f0';
-const MAILCHIMP_FRAME='suenos-mailchimp-contest-submit';
 const latestEligibleBirthDate=age=>{const d=new Date();d.setFullYear(d.getFullYear()-Math.max(0,Number(age)||0));return d.toISOString().slice(0,10)};
 const isOldEnough=(value,age)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return false;const [y,m,d]=value.split('-').map(Number);const born=new Date(Date.UTC(y,m-1,d));if(born.getUTCFullYear()!==y||born.getUTCMonth()!==m-1||born.getUTCDate()!==d)return false;const today=new Date(),cutoff=new Date(today.getFullYear()-Math.max(0,Number(age)||0),today.getMonth(),today.getDate());return born<=cutoff;};
-const ensureMailchimpFrame=()=>{let frame=document.querySelector(`iframe[name="${MAILCHIMP_FRAME}"]`);if(frame)return frame;frame=document.createElement('iframe');frame.name=MAILCHIMP_FRAME;frame.title='Mailing list signup response';frame.hidden=true;frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');document.body.appendChild(frame);return frame;};
-const submitSocietySignup=payload=>{if(!payload?.marketingConsent||!payload?.email||!payload?.birthDate)return false;const parts=String(payload.birthDate).split('-');if(parts.length!==3)return false;ensureMailchimpFrame();const signup=document.createElement('form');signup.method='post';signup.action=MAILCHIMP_ACTION;signup.target=MAILCHIMP_FRAME;signup.hidden=true;const fields={EMAIL:payload.email,'MMERGE5[day]':parts[2],'MMERGE5[month]':parts[1],'MMERGE5[year]':parts[0],'gdpr[42876]':'Y','b_54180635caa88c03ba452c3bc_db7e420555':'',subscribe:'Subscribe'};Object.entries(fields).forEach(([name,value])=>{const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value||'');signup.appendChild(input)});document.body.appendChild(signup);signup.submit();setTimeout(()=>signup.remove(),1500);return true;};
 
 async function uploadPhoto(file,status){
   const fd=new FormData(); fd.append('photo',file); status.textContent='Uploading photo…';
@@ -84,7 +80,6 @@ window.renderPhotoStoryContest=async function(page,c,track){
         <div class="full"><label for="ps-province">Province or territory</label><select id="ps-province" name="province" required><option value="">Select</option>${['BC','AB','SK','MB','ON','QC','NB','NS','PE','NL','YT','NT','NU'].map(x=>`<option>${x}</option>`).join('')}</select></div>
         <label class="ps-check full"><input type="checkbox" name="rulesConfirmed" required><span>I confirm I am eligible and agree to the Official Rules.</span></label>
         <label class="ps-check full"><input type="checkbox" name="photoRightsConfirmed" required><span>${esc(c.photo_rights_text||'I confirm that I took or own this photo and have permission from every identifiable person shown. I grant Sueños permission to display the approved submission as described in the Official Rules.')}</span></label>
-        ${c.marketing_enabled?`<label class="ps-check full"><input type="checkbox" name="marketingConsent"><span>${esc(c.marketing_consent_text)}</span></label>`:''}
         <div class="full ps-verification-wrap"><label>Verification</label><div id="ps-turnstile"></div><p id="ps-turnstile-help" class="ps-turnstile-help">Complete the verification before submitting.</p></div><input class="ps-hidden" name="website" tabindex="-1" autocomplete="off"><input type="hidden" name="entryType" value="photo"><input type="hidden" name="formStartedAt" value="${Date.now()}">
         <button class="ps-submit full" type="submit">Submit entry</button><p id="ps-status" class="full" aria-live="polite"></p><p class="ps-small full">${esc(c.abbreviated_rules||'No purchase necessary. Open to eligible Canadian residents aged 19 or older. A skill-testing question is required.')}</p>
       </form>`:`<div class="ps-status">${coming?'Coming soon.':'Contest closed.'}</div>`}</div>
@@ -130,15 +125,13 @@ window.renderPhotoStoryContest=async function(page,c,track){
   const postEntry=async token=>{
     try{
       const fd=new FormData(form),p=new URLSearchParams(location.search),payload=Object.fromEntries(fd.entries());
-      Object.assign(payload,{slug:c.slug,entryType:'photo',birthDate:fd.get('birthDate'),photoAssetKey:uploaded.key,photoMime:uploaded.mime,photoSize:uploaded.size,photoRightsConfirmed:fd.get('photoRightsConfirmed')==='on',photoRightsVersion:c.photo_rights_version||'1.0',ageConfirmed:true,rulesConfirmed:fd.get('rulesConfirmed')==='on',marketingConsent:fd.get('marketingConsent')==='on',turnstileToken:token,utmSource:p.get('utm_source'),utmMedium:p.get('utm_medium'),utmCampaign:p.get('utm_campaign'),utmContent:p.get('utm_content'),referrer:document.referrer});
+      Object.assign(payload,{slug:c.slug,entryType:'photo',birthDate:fd.get('birthDate'),photoAssetKey:uploaded.key,photoMime:uploaded.mime,photoSize:uploaded.size,photoRightsConfirmed:fd.get('photoRightsConfirmed')==='on',photoRightsVersion:c.photo_rights_version||'1.0',ageConfirmed:true,rulesConfirmed:fd.get('rulesConfirmed')==='on',turnstileToken:token,utmSource:p.get('utm_source'),utmMedium:p.get('utm_medium'),utmCampaign:p.get('utm_campaign'),utmContent:p.get('utm_content'),referrer:document.referrer});
       setStatus('Saving your entry…');
       const r=await fetch('/api/contests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)throw Object.assign(new Error(d.message||'Entry could not be submitted.'),{code:d.code||'',turnstileError:d.turnstileError||''});
       if(typeof track==='function')window.SuenosAnalytics?.track('contest_entry_success');track('contest_entry_success',c);
-      const societySubmitted=submitSocietySignup(payload);
-      if(societySubmitted&&typeof track==='function')track('newsletter_signup_submit',{source:'contest',contest_slug:c.slug});
-      form.outerHTML=`<div class="ps-success"><h2>${esc(d.confirmation?.heading||'You’re in.')}</h2><p>${esc(d.confirmation?.message||'Your memory has been received and is awaiting moderation.')}</p><p class="ps-success-note">Your photo is pending approval before it appears in the public album.${societySubmitted?' Check your inbox to confirm your Sueños Society signup.':''}</p></div>`;
+      form.outerHTML=`<div class="ps-success"><h2>${esc(d.confirmation?.heading||'You’re in.')}</h2><p>${esc(d.confirmation?.message||'Your memory has been received and is awaiting moderation.')}</p><p class="ps-success-note">Your photo is pending approval before it appears in the public album.</p>${c.marketing_enabled?'<p>Want news from Sueños? <a href="/en-ca/#suenos-society-signup">Join the Sueños Society</a> separately. Your contest entry is already recorded.</p>':''}</div>`;
     }catch(err){
       button.disabled=false;
       pendingSubmit=false;

@@ -5,13 +5,9 @@ const money=v=>v!==null&&v!==undefined&&v!==''?new Intl.NumberFormat('en-CA',{st
 const TURNSTILE_SITE_KEY='0x4AAAAAAD9MP21ca7C8BGsS';
 const LEGAL_AGE=Object.freeze({AB:18,MB:18,QC:18,BC:19,SK:19,ON:19,NB:19,NS:19,PE:19,NL:19,YT:19,NT:19,NU:19});
 const PROVINCES=[['BC','British Columbia'],['AB','Alberta'],['SK','Saskatchewan'],['MB','Manitoba'],['ON','Ontario'],['QC','Quebec'],['NB','New Brunswick'],['NS','Nova Scotia'],['PE','Prince Edward Island'],['NL','Newfoundland and Labrador'],['YT','Yukon'],['NT','Northwest Territories'],['NU','Nunavut']];
-const MAILCHIMP_ACTION='https://canooligans.us8.list-manage.com/subscribe/post?u=54180635caa88c03ba452c3bc&id=db7e420555&f_id=00f530e3f0';
-const MAILCHIMP_FRAME='suenos-mailchimp-retail-contest-submit';
 const legalAgeFor=(province,c)=>c.age_requirement_mode==='regional'?(LEGAL_AGE[String(province||'').toUpperCase()]||19):Math.max(1,Number(c.minimum_age)||19);
 const latestEligibleBirthDate=age=>{const now=new Date();const d=new Date(now.getFullYear()-age,now.getMonth(),now.getDate());return d.toISOString().slice(0,10)};
 const isOldEnough=(value,age)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return false;const [y,m,d]=String(value).split('-').map(Number);const born=new Date(y,m-1,d);if(born.getFullYear()!==y||born.getMonth()!==m-1||born.getDate()!==d)return false;const today=new Date();const cutoff=new Date(today.getFullYear()-age,today.getMonth(),today.getDate());return born<=cutoff;};
-const ensureMailchimpFrame=()=>{let frame=document.querySelector(`iframe[name="${MAILCHIMP_FRAME}"]`);if(frame)return frame;frame=document.createElement('iframe');frame.name=MAILCHIMP_FRAME;frame.title='Mailing-list signup response';frame.hidden=true;frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');document.body.appendChild(frame);return frame;};
-const submitSocietySignup=payload=>{if(!payload?.marketingConsent||!payload?.email||!payload?.birthDate)return false;const parts=String(payload.birthDate).split('-');if(parts.length!==3)return false;ensureMailchimpFrame();const form=document.createElement('form');form.method='post';form.action=MAILCHIMP_ACTION;form.target=MAILCHIMP_FRAME;form.hidden=true;const fields={EMAIL:payload.email,'MMERGE5[day]':parts[2],'MMERGE5[month]':parts[1],'MMERGE5[year]':parts[0],'gdpr[42876]':'Y','b_54180635caa88c03ba452c3bc_db7e420555':'',subscribe:'Subscribe'};Object.entries(fields).forEach(([name,value])=>{const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value||'');form.appendChild(input)});document.body.appendChild(form);form.submit();setTimeout(()=>form.remove(),1500);return true;};
 const uploadReceipt=async file=>{const formData=new FormData();formData.append('receipt',file);const response=await fetch('/api/contest-entry-receipt',{method:'POST',body:formData});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.message||'Receipt upload failed.');return data;};
 
 window.renderRetailContest=async function(page,c,track){
@@ -60,7 +56,6 @@ window.renderRetailContest=async function(page,c,track){
         ${c.custom_question_enabled?`<div class="rc-field rc-full"><label for="rc-custom">${esc(c.custom_question_label||'Question')}</label>${c.custom_question_type==='short'?'<input id="rc-custom" name="customResponse">':`<select id="rc-custom" name="customResponse">${(c.custom_question_options||[]).map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}</div>`:''}
         ${bonusEnabled?`<section class="rc-field rc-full rc-receipt-card"><div class="rc-receipt-pill">Bonus receipt entries</div><h3>Upload your receipt for bonus entries</h3><p>${esc(receiptHelp)}</p><label for="rc-receipt">Receipt image</label><input class="rc-receipt-file" id="rc-receipt" name="receiptFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="rc-receipt-hint">Upload the full receipt. Duplicate receipts are blocked automatically. JPG, PNG or WebP only.</small><p class="rc-receipt-hint"><strong>No purchase necessary:</strong> ${esc(noPurchaseBonus)}</p><div id="rc-receipt-feedback" class="rc-note"></div></section>`:''}
         <label class="rc-check rc-full"><input type="checkbox" name="rulesConfirmed" required><span>I confirm the information above is accurate and I agree to the Official Contest Rules.</span></label>
-        ${c.marketing_enabled?`<label class="rc-check rc-full"><input type="checkbox" name="marketingConsent"><span>${esc(c.marketing_consent_text)}</span></label><p class="rc-note rc-full">Marketing consent is optional and is not required to enter.</p>`:''}
         <div class="rc-field rc-full rc-verification"><label>Verification</label><div id="rc-turnstile"></div><small id="rc-turnstile-help">Verification will run when you submit.</small></div>
         <input class="rc-honeypot" name="website" tabindex="-1" autocomplete="off"><input type="hidden" name="formStartedAt" value="${Date.now()}">
         <button class="rc-submit rc-full" type="submit">Submit entry</button><p id="rc-status" class="rc-status rc-full" role="status" aria-live="polite"></p>
@@ -93,15 +88,13 @@ window.renderRetailContest=async function(page,c,track){
         payload.receiptSize=uploaded.size;
         if(receiptFeedback)receiptFeedback.innerHTML='<span class="rc-receipt-success">Receipt uploaded. We’ll review it for bonus entries.</span>';
       }
-      Object.assign(payload,{slug:c.slug,birthDate:fd.get('birthDate'),ageConfirmed:true,rulesConfirmed:fd.get('rulesConfirmed')==='on',marketingConsent:fd.get('marketingConsent')==='on',turnstileToken:token,utmSource:params.get('utm_source'),utmMedium:params.get('utm_medium'),utmCampaign:params.get('utm_campaign'),utmContent:params.get('utm_content'),referrer:document.referrer});
+      Object.assign(payload,{slug:c.slug,birthDate:fd.get('birthDate'),ageConfirmed:true,rulesConfirmed:fd.get('rulesConfirmed')==='on',turnstileToken:token,utmSource:params.get('utm_source'),utmMedium:params.get('utm_medium'),utmCampaign:params.get('utm_campaign'),utmContent:params.get('utm_content'),referrer:document.referrer});
       status.textContent='Saving your entry…';
       const r=await fetch('/api/contests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),d=await r.json().catch(()=>({}));
       if(!r.ok)throw Object.assign(new Error(d.message||'Entry could not be submitted.'),{code:d.code||'',turnstileError:d.turnstileError||''});
       if(typeof track==='function')window.SuenosAnalytics?.track('contest_entry_success');track('contest_entry_success',c);
-      const subscribed=submitSocietySignup(payload);
-      if(subscribed&&typeof track==='function')track('newsletter_signup_submit',{source:'retail_contest',contest_slug:c.slug,retailer:c.retailer_code||''});
       const receiptCopy=d.receipt?.publicMessage?`<p>${esc(d.receipt.publicMessage)}</p>`:'';
-      form.outerHTML=`<div class="rc-success"><p class="rc-kicker">ENTRY RECEIVED</p><h2>${esc(d.confirmation?.heading||'You’re in. Paradise may be calling.')}</h2><p>${esc(d.confirmation?.message||'Your entry has been received.')}</p>${receiptCopy}${subscribed?'<p>Check your inbox to confirm your Sueños Society signup.</p>':''}</div>`;
+      form.outerHTML=`<div class="rc-success"><p class="rc-kicker">ENTRY RECEIVED</p><h2>${esc(d.confirmation?.heading||'You’re in. Paradise may be calling.')}</h2><p>${esc(d.confirmation?.message||'Your entry has been received.')}</p>${receiptCopy}${c.marketing_enabled?'<p>Want news from Sueños? <a href="/en-ca/#suenos-society-signup">Join the Sueños Society</a> separately. Your contest entry is already recorded.</p>':''}</div>`;
     }catch(err){
       status.textContent=err.message||'Please check the form and try again.';
       resetTurnstile(err.code==='turnstile'?'Verification refreshed. Tap Submit Entry again.':'Verification will run again when you retry.');
