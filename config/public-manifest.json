@@ -711,11 +711,11 @@
     },
     {
       "path": "assets/js/photo-story-contest-20260729-1315.js",
-      "sha256": "cc59c6379be33814d1003889d86f46cd23641fc27c39cbf0b9276c77312ce4ae"
+      "sha256": "6c329c0ad67565c55bcc8ad1e01a138d98918ed72784089fad553b1af2d844de"
     },
     {
       "path": "assets/js/photo-story-contest-20260806-rules.js",
-      "sha256": "3715ef8868157054caccad03f29ae227f1e43bc1dbf0f04e40c674608ac247ea"
+      "sha256": "bae31a6c6095d5ebe6ce0adea5343d15a536948e8f46d3f5852d311db902c933"
     },
     {
       "path": "assets/js/process-timeline.js",
@@ -723,15 +723,15 @@
     },
     {
       "path": "assets/js/retail-contest-20260805.js",
-      "sha256": "55053524ddde2d6f91a162438e606422db6de9fd957930293bdfa298d78c5329"
+      "sha256": "7525ac128196e10d1ffc26aa5af5ff16ce5aa175e066800bbf0456021e83fbc0"
     },
     {
       "path": "assets/js/retail-contest-20260806-rules.js",
-      "sha256": "06ddb543f68024da676a15f42f08873adeade4cfa4ef7d6e6181779755765309"
+      "sha256": "573a1a89ae6c4443134d33afc47e30bb1157b28d64692181b8952ceb31433580"
     },
     {
       "path": "assets/js/retail-contest-20260807-receipts.js",
-      "sha256": "f79d699ce1f5b905aceb26590112cacfb568c040e38c77fc11c1c36c2794635b"
+      "sha256": "b0b76191892021a4353485b420fb9bacf6c2e1cec09a7f287e222a6eb790c4cd"
     },
     {
       "path": "assets/js/retail-poster-download-actions-20260814.js",
@@ -859,7 +859,7 @@
     },
     {
       "path": "en-ca/contests/contest/index.html",
-      "sha256": "3a9571b4f1c7af55359b1639ec4c88158bb7065f060404c19178e86bc33ce0ba"
+      "sha256": "ecdc9c41074eaeac0dad94ab8d42b4310aedd84b68cc816d0d7d15fc8870278c"
     },
     {
       "path": "en-ca/contests/index.html",
@@ -883,7 +883,7 @@
     },
     {
       "path": "en-ca/index.html",
-      "sha256": "415ab9e25bfe65eba24ff1f7892ef36b402fbac8202fbf0f1890a69513667bf4"
+      "sha256": "517f63927551488d30f96ef508f44570c4b667da96864034cd3754f2341d204d"
     },
     {
       "path": "en-ca/our-story/index.html",
