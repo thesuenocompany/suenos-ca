@@ -189,7 +189,8 @@
 <script src="/assets/js/locator-actions.js"></script>
 <script type="module">
 import { actionsFor, category, visibleStores, hasPin, normalizeSearch } from "/assets/js/locator-rules.js?v=2";
-const market = new URLSearchParams(location.search).get('market') === 'mx' ? 'mx' : 'ca';
+const params = new URLSearchParams(location.search);
+const market = params.get('market') === 'mx' ? 'mx' : 'ca';
 const es = market === 'mx';
 document.documentElement.lang = es ? 'es-MX' : 'en-CA';
 const copy = es ? {
@@ -243,7 +244,7 @@ $('map-toggle').addEventListener('click',()=>{
 });
 $('nearest-btn').addEventListener('click',findNearest);
 $('clear-search').addEventListener('click',()=>{ $('search').value=''; $('search').focus(); applyFilters(); });
-document.querySelectorAll('#type-filter .chip').forEach(btn=>btn.addEventListener('click',()=>setTypeFilter(btn.dataset.cat,btn)));
+document.querySelectorAll('#type-filter .chip').forEach(btn=>btn.addEventListener('click',()=>setTypeFilter(btn.dataset.cat)));
 
 // Pin icon — drop-pin colored by category (teal = hospitality, amber = retail)
 function pinIcon(active, cat) {
@@ -381,13 +382,18 @@ function storeById(id) { return allStores.find(s => s.id === id); }
 function iconFor(s, active) { const c = category(s||{}); return s?.logo_url ? logoPin(esc(s.logo_url), active, c) : pinIcon(active, c); }
 
 // ── Type filter ───────────────────────────────────────────────────────────────
-let typeFilter = 'retail';
-function setTypeFilter(cat, btn) {
-  typeFilter = cat;
+let typeFilter = params.get('type') === 'hospitality' ? 'hospitality' : 'retail';
+function syncTypeButtons() {
   document.querySelectorAll('#type-filter .chip').forEach(chip=>{
-    chip.classList.toggle('on',chip===btn);
-    chip.setAttribute('aria-pressed',String(chip===btn));
+    const selected=chip.dataset.cat===typeFilter;
+    chip.classList.toggle('on',selected);
+    chip.setAttribute('aria-pressed',String(selected));
   });
+}
+syncTypeButtons();
+function setTypeFilter(cat) {
+  typeFilter = cat;
+  syncTypeButtons();
   applyFilters();
 }
 function applyFilters() {

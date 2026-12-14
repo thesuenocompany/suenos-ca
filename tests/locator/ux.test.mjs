@@ -46,6 +46,12 @@ test('home and dedicated finder share an embed by market with geolocation and an
   }
   for (const path of ['es-mx/index.html','es-mx/encuentra-una-botella/index.html'])
     assert.match(read(path),/<iframe[^>]*allow="geolocation"[^>]*src="\/locator\/\?market=mx"/,path);
+  const pour=read('en-ca/find-a-pour/index.html');
+  assert.match(pour,/<iframe[^>]*src="\/locator\/\?type=hospitality"[^>]*allow="geolocation"/);
+  assert.equal((pour.match(/class="pour-card panel"/g)||[]).length,2);
+  assert.match(pour,/Sueños Cadillac Margarita/);
+  assert.match(pour,/Watermelon cocktail/);
+  assert.match(pour,/not a live menu or inventory check/);
   assert.match(read('assets/js/app.js'),/IntersectionObserver/);
   for (const path of ['assets/js/app.js','assets/js/analytics-diagnostics.js'])
     assert.doesNotMatch(read(path),/(?:track|record)\('retailer_locator_view'/,path);
@@ -80,13 +86,14 @@ test('locator runtime switches modes, normalizes searches, shows useful empty st
   let records=[store,par,franco,other,noDetails],refresh;
   const tracked=[];
   const vm=await import('node:vm');
-  vm.runInNewContext(script,{
+  const context={
     actionsFor,category,visibleStores,normalizeSearch:(await import('../../assets/js/locator-rules.js')).normalizeSearch,
     hasPin:(await import('../../assets/js/locator-rules.js')).hasPin,
     document,window:{addEventListener(){},SuenosLocatorTracking:{emit(name,params){tracked.push([name,params]);return true;}}},location:{search:''},URLSearchParams,AbortSignal,
     fetch:async()=>({ok:true,json:async()=>({stores:records})}),
     setInterval(fn){refresh=fn;},clearTimeout(){},setTimeout(){},
-  });
+  };
+  vm.runInNewContext(script,context);
   await new Promise(setImmediate);
   const text=()=>get('store-list').children.map(child=>child.markup).join(' ');
   const q=value=>{get('search').value=value;get('search').events.input({target:get('search')});};
@@ -117,6 +124,15 @@ test('locator runtime switches modes, normalizes searches, shows useful empty st
   await new Promise(setImmediate);
   assert.equal(text(),'');
   assert.match(get('count-label').textContent,/^0 locations in Canada$/);
+  const eventsBefore=tracked.length;
+  records=[store,par,franco];
+  vm.runInNewContext(script,{...context,location:{search:'?type=hospitality'}});
+  await new Promise(setImmediate);
+  assert.match(text(),/Par-Tee Putt/);
+  assert.doesNotMatch(text(),/Brothers Liquor Store|SUPER FRANCO/);
+  assert.equal(typeChips[1].attributes['aria-pressed'],'true');
+  assert.equal(typeChips[0].attributes['aria-pressed'],'false');
+  assert.equal(tracked.length,eventsBefore,'the initial mode is not user engagement');
 });
 
 

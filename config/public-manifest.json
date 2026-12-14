@@ -3,7 +3,7 @@
   "files": [
     {
       "path": "_redirects",
-      "sha256": "f23782a4a96bd8ca6d9952c333e93380ac1a909b265c36029c35144a2854d4e3"
+      "sha256": "ba0f0d903902066dd390d7347f64e0825464df213c3a2908048f44795c34550c"
     },
     {
       "path": "admin/index.html",
@@ -875,7 +875,7 @@
     },
     {
       "path": "en-ca/find-a-bottle/index.html",
-      "sha256": "6486ba713ad6bdff67bd3027867a6d8f8064293f7dc20fbbfd1678d3d90c1e9a"
+      "sha256": "75ef3e878be1e94d4f5dfca91d41fb06325ec0f57a5ae6ca78b3297f9e74d045"
     },
     {
       "path": "en-ca/how-its-made/index.html",
@@ -883,7 +883,7 @@
     },
     {
       "path": "en-ca/index.html",
-      "sha256": "d889a8dd1d01b89a80e0be7c4dc983dddd808a39564a69841343266c37dfba7d"
+      "sha256": "7b9db30fba75c83803044b8374ea5d6659add5e10ca80b0de193fa1f31c04743"
     },
     {
       "path": "en-ca/our-story/index.html",
@@ -1019,7 +1019,7 @@
     },
     {
       "path": "locator/index.html",
-      "sha256": "135d0b76178bd44bd11a55c7f89ce5c2537b89cf456858f4e6d5b221bff9cf96"
+      "sha256": "0376e11bddf528a99498d71a073f791bb90d1f44d4625d0205980f16a0b01c5e"
     },
     {
       "path": "reposado-test.png",
@@ -1035,7 +1035,7 @@
     },
     {
       "path": "sitemap.xml",
-      "sha256": "881a544798415317d8f9bed109930123c15e33b0b8dc101d211c386189734f84"
+      "sha256": "447ed61983667ee749729609a6189658ba32bbe2d9c9dcea34cdf9c2d0942378"
     },
     {
       "path": "where-next/index.html",
@@ -1180,6 +1180,14 @@
     {
       "path": "assets/images/paradise-complete.webp",
       "sha256": "761f913d79dc5ed762b38244087d98023b529b24d1f4b12753bd9647b0bf633e"
+    },
+    {
+      "path": "assets/css/find-a-pour.css",
+      "sha256": "de98376a30455179067f83755f26ca63cbf6f250d9d746948af4575f01ae620e"
+    },
+    {
+      "path": "en-ca/find-a-pour/index.html",
+      "sha256": "b6fcf72dd9677164b9feb4ce0bf02aa46389a34812b5393b0afe494c5846d921"
     }
   ]
 }
