@@ -23,12 +23,13 @@ test('public SEO declarations consistently use the primary non-www host', () => 
 test('public manifest hashes match the reviewed files', () => {
   for (const file of JSON.parse(read('config/public-manifest.json')).files) assert.equal(createHash('sha256').update(readFileSync(file.path)).digest('hex'), file.sha256, file.path);
 });
-test('finder retains its interactive map and bundles both server-rendering templates', () => {
+test('finder retains its interactive map without making the server depend on the locator HTML', () => {
   const current=read('locator/index.html');
   assert.match(read('en-ca/find-a-bottle/index.html'),/<iframe[^>]+src="\/locator\/"/);
   assert.match(current,/id="search"/);
   assert.match(current,/fetch\('\/api\/public-stockists'/);
-  assert.match(read('netlify.toml'),/\[functions.public-stockists\]\s+included_files = \["en-ca\/find-a-bottle\/index.html", "locator\/index.html"\]/);
+  assert.match(read('netlify.toml'),/\[functions.public-stockists\]\s+included_files = \["en-ca\/find-a-bottle\/index.html"\]/);
+  assert.doesNotMatch(read('netlify/functions/public-stockists.mjs'),/readFile\('locator\//);
 });
 test('sitemap contains only self-canonical index targets with reciprocal alternates', () => {
   const xml=read('sitemap.xml');

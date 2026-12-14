@@ -1,6 +1,6 @@
 (()=>{
   if(window.SuenosAnalytics||/^\/(admin|api)(\/|$)/.test(location.pathname))return;
-  const supported=new Set(["page_view", "session_start", "engagement", "age_gate_confirmed", "find_bottle_click", "retailer_locator_view", "recipe_view", "print_recipe", "outbound_click", "language_switch", "contact_form_submit", "contact_form_error", "trade_form_step_view", "trade_form_submit_success", "trade_form_submit_error", "trade_form_duplicate", "newsletter_signup_open", "newsletter_signup_submit", "where_next_submit", "where_next_error", "houseboat_form_start", "houseboat_form_complete", "houseboat_dates_available", "houseboat_dates_unavailable", "houseboat_details_revealed", "houseboat_cta_click", "form_start", "scroll_depth", "file_download", "email_click", "phone_click", "contest_entry_success"]);
+  const supported=new Set(["page_view", "session_start", "engagement", "age_gate_confirmed", "find_bottle_click", "locator_visible", "locator_search", "locator_geolocation", "locator_results", "locator_no_results", "retailer_selected", "retailer_directions", "retailer_call", "retailer_website", "venue_selected", "venue_directions", "venue_call", "venue_website", "recipe_view", "print_recipe", "outbound_click", "language_switch", "contact_form_submit", "contact_form_error", "trade_form_step_view", "trade_form_submit_success", "trade_form_submit_error", "trade_form_duplicate", "newsletter_signup_open", "newsletter_signup_submit", "where_next_submit", "where_next_error", "houseboat_form_start", "houseboat_form_complete", "houseboat_dates_available", "houseboat_dates_unavailable", "houseboat_details_revealed", "houseboat_cta_click", "form_start", "scroll_depth", "file_download", "email_click", "phone_click", "contest_entry_success"]);
   const VISITOR='suenos-analytics-visitor-v2',SESSION='suenos-analytics-session-v2';
   const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
   const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -30,6 +30,12 @@
     if(event!=='page_view'&&!allowed())return;
     // A very small allowlist of metadata; never copy arbitrary event parameters.
     const data={id:uid(),event,path:location.pathname,...attribution,...identity(),consent:allowed()?'granted':prefs()?.analytics===false?'denied':'unselected',gaStatus:window.SuenosConsentBootstrap?.initialized?'queued':'not_initialized',device,browser,language:document.documentElement.lang||'',overlayId:document.body?.dataset.campaignOverlay||window.SuenosActiveCampaign?.id||'',market:document.body?.dataset.campaignMarket||'',step:Number(extra.step)||0,depth:Number(extra.depth)||0,activeSeconds:Number(extra.activeSeconds)||0,form:extra.form||'',destination:extra.destination||''};
+    if(event==='find_bottle_click'||/^(locator|retailer|venue)_/.test(event)){
+      if(['ca','mx'].includes(extra.locator_market))data.locator_market=extra.locator_market;
+      if(['retail','hospitality'].includes(extra.venue_type))data.venue_type=extra.venue_type;
+      if(typeof extra.public_location_id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(extra.public_location_id))data.public_location_id=extra.public_location_id;
+      if(Number.isInteger(extra.result_count)&&extra.result_count>=0&&extra.result_count<=10000)data.result_count=extra.result_count;
+    }
     queue.push(data);if(queue.length>=20)flush();else if(!timer)timer=setTimeout(flush,1500);
   }
   function flush(){
@@ -45,7 +51,7 @@
   pageview();
   const consentChanged=()=>{
     const now=allowed();if(now===consented)return;consented=now;
-    if(now){record('session_start');if(document.querySelector('iframe[src^="/locator/"]'))record('retailer_locator_view');if(/\/(cocktails|cocteles)\/[^/]+\/?$/.test(location.pathname))record('recipe_view');}
+    if(now){record('session_start');if(/\/(cocktails|cocteles)\/[^/]+\/?$/.test(location.pathname))record('recipe_view');}
     else{queue=queue.filter(r=>r.event==='page_view'&&!r.session);remove(VISITOR);remove(SESSION);visitor=null;session=null;active=0;}
   };
   document.addEventListener('suenos:consent-changed',consentChanged);
@@ -59,5 +65,5 @@
   const depths=new Set();window.addEventListener('scroll',()=>{if(!allowed())return;const total=document.documentElement.scrollHeight-innerHeight;if(total<=0)return;const depth=Math.min(100,Math.round(scrollY/total*100));for(const n of [25,50,75,100])if(depth>=n&&!depths.has(n)){depths.add(n);record('scroll_depth',{depth:n});}},{passive:true});
   const starts=new WeakSet();
   document.addEventListener('focusin',event=>{const f=event.target.closest?.('form');if(!f||starts.has(f)||!allowed())return;starts.add(f);const form=f.matches('[data-society-form]')?'society':f.matches('[data-contact-form]')?'contact':/trade/.test(location.pathname)?'trade':/where-next/.test(location.pathname)?'where-next':/houseboat/.test(location.pathname)?'houseboat':'contest';record('form_start',{form});});
-  document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/^mailto:/i.test(href))record('email_click');else if(/^tel:/i.test(href))record('phone_click');else if(/\.(pdf|zip|docx?|xlsx?)(\?|$)/i.test(href)){record('file_download',{destination:a.href});}});
+  document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a||a.hasAttribute('data-location-action'))return;const href=a.getAttribute('href')||'';if(/^mailto:/i.test(href))record('email_click');else if(/^tel:/i.test(href))record('phone_click');else if(/\.(pdf|zip|docx?|xlsx?)(\?|$)/i.test(href)){record('file_download',{destination:a.href});}});
 })();

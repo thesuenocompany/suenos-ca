@@ -603,15 +603,15 @@
     },
     {
       "path": "assets/js/analytics-admin.js",
-      "sha256": "7e908b510ea6feb0465356711d4b2727a48ea28cb10e23ee6a2373b6c9e5bdd9"
+      "sha256": "27cf0a27e6979c2cdf163d02583e793bf82339c288d7ed9d943a2535b906d840"
     },
     {
       "path": "assets/js/analytics-diagnostics.js",
-      "sha256": "6bfbadd01630af2149225a7a4002962d95d097fa48dbfd82b9535bd970cf49a7"
+      "sha256": "962fb7aa98f278cb56b02c679805062fe5a2c0386c0b886871eed8c79fc12d82"
     },
     {
       "path": "assets/js/app.js",
-      "sha256": "9959982d4843c034d849e402a2276a0d38cf43cbced0fd2ebbca86e285c319da"
+      "sha256": "8265e4ba95383a715f4b9c9a278f66c4061a5772ae9771e4de910963024c9989"
     },
     {
       "path": "assets/js/cocktail-admin.js",
@@ -1019,7 +1019,7 @@
     },
     {
       "path": "locator/index.html",
-      "sha256": "07e7469e634354669f9ca2be4288cac8b666e9405623d8a3a43b7828589e0ac3"
+      "sha256": "135d0b76178bd44bd11a55c7f89ce5c2537b89cf456858f4e6d5b221bff9cf96"
     },
     {
       "path": "reposado-test.png",
@@ -1043,7 +1043,7 @@
     },
     {
       "path": "assets/js/locator-actions.js",
-      "sha256": "30746e914ac42e94e6c2ed7083a994f0035420053d527d1bd36d9653561f58a8"
+      "sha256": "0d4b653a4a828b20cfc3a4f360ff634d614eeeac1b6095854f91fff048c3b486"
     },
     {
       "path": "assets/js/locator-rules.js",
