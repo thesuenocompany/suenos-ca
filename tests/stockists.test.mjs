@@ -74,6 +74,23 @@ test('timeout, HEAD and unsupported methods behave safely',async()=>{
   await assert.rejects(loadStockists({url:'https://example.invalid',key:'public',timeout:5,fetcher:(_,options)=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(Error('timeout'))))}));
   const h=createStockistHandler({template,load:async()=>[]});assert.equal(await (await h(req('/api/public-stockists','HEAD'))).text(),'');assert.equal((await h(req('/api/public-stockists','POST'))).status,405);
 });
+test('only the public JSON supports a credential-free read by the production CRM origin',async()=>{
+  const h=createStockistHandler({template,load:async()=>publicAccounts([record()])});
+  const req=(path,origin,method='GET')=>new Request(`https://suenos.ca${path}`,{method,headers:origin?{Origin:origin}:{}});
+  const crm='https://crm.suenos.ca';
+  const granted=await h(req('/api/public-stockists',crm));
+  assert.equal(granted.headers.get('access-control-allow-origin'),crm);
+  assert.equal(granted.headers.get('vary'),'Origin');
+  assert.equal(granted.headers.get('access-control-allow-credentials'),null);
+  assert.ok(!JSON.stringify(await granted.json()).includes('PRIVATE_SENTINEL'));
+  for(const origin of [null,'null','https://crm.suenos.ca.example.invalid','https://preview.netlify.app']) {
+    const rejected=await h(req('/api/public-stockists',origin));
+    assert.equal(rejected.headers.get('access-control-allow-origin'),null);
+    assert.equal(rejected.headers.get('vary'),'Origin');
+  }
+  assert.equal((await h(req('/en-ca/find-a-bottle/',crm))).headers.get('access-control-allow-origin'),null);
+  assert.equal((await h(req('/api/public-stockists',crm,'POST'))).headers.get('access-control-allow-origin'),null);
+});
 test('public presentation corrects exact stockists without changing status or addresses', () => {
   const rows=[
     record({id:'d196e789-0eb3-4c2d-8b90-1c231bb1ddac',name:'Liquor Plus Nanaimo',type:'Bar'}),
