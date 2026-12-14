@@ -46,7 +46,11 @@ test('sitemap contains only self-canonical index targets with reciprocal alterna
     const tags=[...s.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);
     assert.deepEqual(tags.filter(tag=>prop(tag,'rel')==='canonical').map(tag=>prop(tag,'href')),[url]);
     assert.doesNotMatch(s,/<meta[^>]*noindex/);
-    assert.match(s,/<title>[^<]+ \| Sueños Tequila<\/title>/);
+    if(route.pathname==='/en-ca/') {
+      assert.match(s,/<title>Sueños Tequila \| BC-Owned Tequila Made in Jalisco, Mexico<\/title>/);
+      assert.match(s,/<h1[^>]*>A little vacation in a very tall bottle\.<\/h1>/);
+      assert.match(s,/British Columbia-owned tequila brand founded by Gord Erickson/);
+    } else assert.match(s,/<title>[^<]+ \| Sueños Tequila<\/title>/);
     const alternates=text=>Object.fromEntries([...text.matchAll(/<(?:xhtml:)?link[^>]*hreflang[^>]*>/gi)].map(([tag])=>[prop(tag,'hreflang'),prop(tag,'href')]));
     const alts=alternates(entry);
     assert.deepEqual(alts,alternates(s));
@@ -61,4 +65,22 @@ test('sitemap contains only self-canonical index targets with reciprocal alterna
   assert.match(read('netlify.toml'),/for = "\/locator\/\*"[\s\S]*?X-Robots-Tag = "noindex, follow"/);
   assert.doesNotMatch(read('robots.txt'),/^Disallow:\s+\/locator/m);
   assert.match(read('en-ca/find-a-bottle/index.html'),/<details[^>]+stockist-list-fallback[^>]*>[\s\S]*?<!-- stockists:start -->[\s\S]*?<!-- stockists:end --><\/details>/);
+});
+test('only public sitemap index.html variants redirect to their self-canonical paths',()=>{
+  const xml=read('sitemap.xml');
+  const publicPaths=[...xml.matchAll(/<loc>https:\/\/suenos\.ca(\/(?:en-ca|es-mx)\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+  const publicSet=new Set(publicPaths);
+  const redirects=read('_redirects').split('\n');
+  for(const path of publicPaths) {
+    assert.equal(redirects.filter(line=>line===`${path}index.html ${path} 301!`).length,1,path);
+    for(const m of read(path.slice(1)+'index.html').matchAll(/\bhref=["']([^"']*)["']/g)) {
+      if(!m[1]) continue;
+      const url=new URL(m[1],`https://suenos.ca${path}`);
+      if(!['suenos.ca','www.suenos.ca'].includes(url.hostname)) continue;
+      const route=url.pathname;
+      if(route.endsWith('/index.html')) assert.ok(!publicSet.has(route.slice(0,-10)),`${path} linked to duplicate ${route}`);
+    }
+  }
+  assert.doesNotMatch(read('_redirects'),/^\/(?:investors|admin|identity-emails)[^\n]+index\.html\s+\S+\s+301!/m);
+  assert.doesNotMatch(read('_redirects'),/^\/index\.html\s/m);
 });
