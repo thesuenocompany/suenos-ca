@@ -7,7 +7,6 @@
 <title>Where to Find Sueños Tequila</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -54,8 +53,10 @@
 
   /* Search + nearest button */
   #controls { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+  #locator-search { display:flex; gap:5px; }
+  #locator-search > button { flex:none; min-height:44px; }
   #search {
-    width: 100%; padding: 7px 11px;
+    width: 100%; min-width:0; padding: 7px 11px;
     background: var(--bg); border: 1px solid var(--border);
     border-radius: 8px; color: var(--text); font-size: 13px; outline: none;
     transition: border-color .15s;
@@ -170,7 +171,10 @@
         <button type="button" class="chip on retail" data-cat="retail" aria-pressed="true">Buy a bottle</button>
         <button type="button" class="chip" data-cat="hospitality" aria-pressed="false">Find a pour</button>
       </div>
-      <input id="search" type="search" aria-label="Search by name, city or postal code" placeholder="Name, city or postal code" autocomplete="off"/>
+      <div id="locator-search" role="search">
+        <input id="search" type="search" enterkeyhint="search" aria-label="Search by name, city or postal code" placeholder="Name, city or postal code" autocomplete="off"/>
+        <button id="submit-search" type="button" class="chip">Search</button>
+      </div>
       <div id="mobile-options">
         <button type="button" id="nearest-btn">Use my location</button>
         <button type="button" class="chip" id="map-toggle" aria-controls="map" aria-expanded="false">Show map</button>
@@ -185,18 +189,12 @@
 <script src="/assets/js/locator-actions.js"></script>
 <script type="module">
 import { actionsFor, category, visibleStores, hasPin, normalizeSearch } from "/assets/js/locator-rules.js?v=2";
-// ── CONFIG ────────────────────────────────────────────────────────────────────
-const SUPABASE_URL = 'https://dowfjjthshbbgnvwxzjv.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvd2ZqanRoc2hiYmdudnd4emp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzMxNjMsImV4cCI6MjA5NjI0OTE2M30.KnXWIp7BXqoxTv2-os77_7FphL5ZVn1XbB1HTwbxKsU';
-// ─────────────────────────────────────────────────────────────────────────────
-
-const sb = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 const market = new URLSearchParams(location.search).get('market') === 'mx' ? 'mx' : 'ca';
 const es = market === 'mx';
 document.documentElement.lang = es ? 'es-MX' : 'en-CA';
 const copy = es ? {
   loading:'Cargando establecimientos…', buy:'Comprar una botella', pour:'Encontrar un bar',
-  search:'Nombre, ciudad o código postal', locate:'Usar mi ubicación', locating:'Buscando ubicación…',
+  search:'Nombre, ciudad o código postal', searchButton:'Buscar', locate:'Usar mi ubicación', locating:'Buscando ubicación…',
   show:'Ver mapa', hide:'Ocultar mapa', clear:'Borrar búsqueda', retail:'Tienda', hospitality:'Bar o restaurante',
   directions:'Cómo llegar', call:'Llamar', website:'Sitio web', here:'Estás aquí', distance:'km de distancia',
   noSearch:'Sin resultados. Prueba con el nombre, una ciudad cercana o un código postal.',
@@ -206,7 +204,7 @@ const copy = es ? {
   count:n=>n===1?'1 establecimiento en México':`${n} establecimientos en México`
 } : {
   loading:'Loading locations…', buy:'Buy a bottle', pour:'Find a pour',
-  search:'Name, city or postal code', locate:'Use my location', locating:'Locating…',
+  search:'Name, city or postal code', searchButton:'Search', locate:'Use my location', locating:'Locating…',
   show:'Show map', hide:'Hide map', clear:'Clear search', retail:'Retail store', hospitality:'Bar or restaurant',
   directions:'Directions', call:'Call', website:'Website', here:'You are here', distance:'km away',
   noSearch:'No matches. Try a nearby city, a store name, or a different postal code.',
@@ -219,6 +217,7 @@ const $ = id => document.getElementById(id);
 const setCopy=(id,value)=> { $(id).textContent=value; };
 setCopy('count-label',copy.loading);
 setCopy('nearest-btn',copy.locate); setCopy('map-toggle',copy.show); setCopy('clear-search',copy.clear);
+setCopy('submit-search',copy.searchButton);
 $('search').placeholder=copy.search; $('search').setAttribute('aria-label',copy.search);
 document.querySelector('[data-cat="retail"]').textContent=copy.buy;
 document.querySelector('[data-cat="hospitality"]').textContent=copy.pour;
@@ -353,7 +352,7 @@ function renderAll(list) {
     if (map && hasPin(s) && s.address) {
       const marker = L.marker([s.lat, s.lng], { icon: iconFor(s, false) });
       marker.bindPopup(`<div class="popup-inner"><div class="popup-name">${esc(s.name)}</div><p class="store-addr">${esc(address)}</p>${renderActions(s)}</div>`, { maxWidth: 270, minWidth: 200 });
-      marker.addTo(map).on('click', () => setActive(s.id, true));
+      marker.addTo(map).on('click', event => setActive(s.id, true, event.originalEvent?.isTrusted===true));
       markers[s.id] = marker;
       latestBounds.push([s.lat, s.lng]);
     }
@@ -367,7 +366,7 @@ function renderAll(list) {
       + renderActions(s);
     if (markers[s.id]) el.addEventListener('click', event => {
       if (event.target.closest('a')) return;
-      setActive(s.id, false);
+      setActive(s.id, false, event.isTrusted===true);
       if (getComputedStyle($('map')).display !== 'none') {
         map.setView([s.lat, s.lng], 14);
         markers[s.id]?.openPopup();
@@ -390,7 +389,6 @@ function setTypeFilter(cat, btn) {
     chip.setAttribute('aria-pressed',String(chip===btn));
   });
   applyFilters();
-  trackEvent({ event_type: 'search', query: `[filter] ${cat}` });
 }
 function applyFilters() {
   let list = visibleStores(allStores, {country:market,type:typeFilter,query:$('search').value});
@@ -400,9 +398,10 @@ function applyFilters() {
       .sort((a,b)=>a.km-b.km).map(s=>({...s, _dist:Number.isFinite(s.km)?s.km.toFixed(1):''}));
   }
   renderAll(list);
+  return list.length;
 }
 
-function setActive(id, scrollList) {
+function setActive(id, scrollList, selectedByUser) {
   if (activeId) {
     document.getElementById(`item-${activeId}`)?.classList.remove('active');
     if (markers[activeId]) markers[activeId].setIcon(iconFor(storeById(activeId), false));
@@ -412,11 +411,16 @@ function setActive(id, scrollList) {
   if (markers[id]) markers[id].setIcon(iconFor(storeById(id), true));
   if (scrollList) document.getElementById(`item-${id}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   const s = storeById(id);
-  if (s) trackEvent({ event_type: 'click', account_id: s.id, account_name: s.name });
+  if (s&&selectedByUser) {
+    const venue_type=category(s);
+    window.SuenosLocatorTracking?.emit(venue_type==='retail'?'retailer_selected':'venue_selected',
+      {public_location_id:s.id,venue_type});
+  }
 }
 
 // ── Find nearest ──────────────────────────────────────────────────────────────
-function findNearest() {
+function findNearest(event) {
+  const measured=event?.isTrusted&&window.SuenosLocatorTracking?.emit('locator_geolocation',{venue_type:typeFilter});
   if (!navigator.geolocation) { alert(copy.geoError); return; }
   const btn=$('nearest-btn');
   btn.disabled=true;
@@ -429,7 +433,8 @@ function findNearest() {
         radius:7,fillColor:'#3b82f6',color:'#fff',weight:2,fillOpacity:1
       }).addTo(map).bindPopup(copy.here);
     }
-    applyFilters();
+    const resultCount=applyFilters();
+    if(measured)trackResults(resultCount);
     btn.disabled=false; setCopy('nearest-btn',copy.locate);
   },()=>{
     btn.disabled=false; setCopy('nearest-btn',copy.locate); alert(copy.geoError);
@@ -444,24 +449,22 @@ function haversine(lat1, lon1, lat2, lon2) {
 }
 function rad(d) { return d * Math.PI / 180; }
 
-// ── Analytics ─────────────────────────────────────────────────────────────────
-async function trackEvent(payload) {
-  try { await sb?.from('map_analytics').insert(payload); } catch(e) { /* silent */ }
+// Live filtering remains local; only a deliberate search click/Enter is measured.
+function trackResults(resultCount) {
+  if(!loading&&!loadFailed)
+    window.SuenosLocatorTracking?.emit(resultCount?'locator_results':'locator_no_results',
+      {venue_type:typeFilter,result_count:resultCount});
 }
-
-// ── Search ────────────────────────────────────────────────────────────────────
-let searchDebounce = null;
-document.getElementById('search').addEventListener('input', e => {
-  const q = e.target.value.toLowerCase().trim();
-  applyFilters();
-  // Track after 800ms pause, min 2 chars
-  clearTimeout(searchDebounce);
-  if (q.length >= 2) {
-    searchDebounce = setTimeout(() => {
-      trackEvent({ event_type: 'search', query: q });
-    }, 800);
-  }
+function submitSearch(event) {
+  if(!event.isTrusted||!normalizeSearch($('search').value))return;
+  const resultCount=applyFilters();
+  if(window.SuenosLocatorTracking?.emit('locator_search',{venue_type:typeFilter}))trackResults(resultCount);
+}
+$('search').addEventListener('input',applyFilters);
+$('search').addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.isComposing&&!event.repeat){event.preventDefault();submitSearch(event);}
 });
+$('submit-search').addEventListener('click',submitSearch);
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function esc(str) {

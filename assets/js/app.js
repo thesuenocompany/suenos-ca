@@ -279,7 +279,7 @@
   const show=m=>{if(!toast)return;toast.textContent=m;toast.style.display='block';setTimeout(()=>toast.style.display='none',2300)};
   const track=(name,params={})=>{
     window.SuenosAnalytics?.track(name,params);
-    // Do not let a cookieless age-gate or automatic locator event start a
+    // Do not let a cookieless age-gate event start a
     // GA session before the visitor can opt in and send their landing view.
     if(Consent.preferences?.analytics===true&&typeof window.gtag==='function')window.gtag('event',name,params);
   };
@@ -372,10 +372,7 @@
 
   document.querySelectorAll('a[href]').forEach(link=>link.addEventListener('click',()=>{
     const href=link.getAttribute('href')||'';
-    if(href.includes('find-a-bottle')||href.includes('encuentra-una-botella')){
-      track('find_bottle_click',{link_url:link.href,link_text:(link.textContent||link.getAttribute('aria-label')||'').trim()});
-    }
-    if(/^https?:/i.test(href)){
+    if(!link.hasAttribute('data-location-action')&&/^https?:/i.test(href)){
       try{
         const url=new URL(link.href);
         if(url.hostname!==window.location.hostname){
@@ -391,8 +388,96 @@
     track('recipe_view',{recipe_name:title,language:document.documentElement.lang||'unknown'});
   }
 
-  if(document.querySelector('iframe[src^="/locator/"]')){
-    track('retailer_locator_view',{page_location:window.location.href,language:document.documentElement.lang||'unknown'});
+  // Distinguish real locator exposure from a lazy iframe merely being present.
+  const locatorFrames=[...document.querySelectorAll('iframe[src^="/locator/"]')];
+  const locatorStorageKeys=['Suenos-cookie-consent-v1','suenos-cookie-consent-v1'];
+  const canMeasureLocator=()=>{
+    try{
+      const saved=locatorStorageKeys.map(key=>localStorage.getItem(key)).find(Boolean);
+      return JSON.parse(saved)?.analytics===true&&document.visibilityState==='visible'
+        &&!document.body.classList.contains('age-lock')&&!document.body.classList.contains('cookie-lock');
+    }catch{return false;}
+  };
+  const emitLocator=(name,safe)=>{
+    if(!canMeasureLocator())return false;
+    window.SuenosAnalytics?.track(name,safe);
+    if(window.SuenosConsentBootstrap?.gaId==='G-WX9XT6TEYG'&&typeof window.gtag==='function'){
+      let referrer='';
+      try{const url=new URL(document.referrer);referrer=url.origin+url.pathname;}catch{}
+      window.gtag('event',name,{...safe,send_to:'G-WX9XT6TEYG',transport_type:'beacon',
+        page_location:location.origin+location.pathname,page_referrer:referrer});
+    }
+    return true;
+  };
+  const locationAction=/^(retailer|venue)_(selected|directions|call|website)$/;
+  const locationMarket=url=>new URL(url,location.origin).searchParams.get('market')==='mx'?'mx':'ca';
+  const currentMarket=location.pathname.startsWith('/es-mx/')?'mx':'ca';
+  const safeLocationAction=(name,fields,market)=>{
+    if(typeof fields.public_location_id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(fields.public_location_id)
+      ||fields.venue_type!==(name.startsWith('retailer_')?'retail':'hospitality'))return false;
+    return emitLocator(name,{locator_market:market,venue_type:fields.venue_type,public_location_id:fields.public_location_id});
+  };
+  window.SuenosLocatorAnalytics={
+    record(child,name,fields){
+      if(!canMeasureLocator()||typeof name!=='string'||!fields||typeof fields!=='object')return false;
+      const frame=locatorFrames.find(el=>el.contentWindow===child);
+      if(!frame)return false;
+      try{if(child.location.origin!==location.origin||child.location.pathname!=='/locator/')return false;}catch{return false;}
+      const market=locationMarket(frame.src);
+      if(locationAction.test(name))return safeLocationAction(name,fields,market);
+      if(!['locator_search','locator_geolocation','locator_results','locator_no_results'].includes(name)
+        ||!['retail','hospitality'].includes(fields.venue_type))return false;
+      const safe={locator_market:market,venue_type:fields.venue_type};
+      if(name==='locator_results'||name==='locator_no_results'){
+        const n=fields.result_count;
+        if(!Number.isInteger(n)||n<0||n>10000||(n===0)!==(name==='locator_no_results'))return false;
+        safe.result_count=n;
+      }
+      return emitLocator(name,safe);
+    }
+  };
+  document.addEventListener('click',event=>{
+    if(!event.isTrusted)return;
+    const link=event.target.closest?.('a[href]');
+    if(!link)return;
+    const {locationAction:action,publicLocationId:publicId,venueType}=link.dataset;
+    if(action){
+      if(['directions','call','website'].includes(action)&&['retail','hospitality'].includes(venueType))
+        safeLocationAction((venueType==='retail'?'retailer_':'venue_')+action,
+          {public_location_id:publicId,venue_type:venueType},currentMarket);
+      return;
+    }
+    let destination;
+    try{destination=new URL(link.href,location.origin);}catch{return;}
+    if(destination.origin===location.origin&&/^\/(en-ca\/find-a-bottle|es-mx\/encuentra-una-botella)(\/[a-z0-9-]+)?\/?$/.test(destination.pathname))
+      emitLocator('find_bottle_click',{locator_market:destination.pathname.startsWith('/es-mx/')?'mx':'ca',destination:destination.pathname});
+  });
+  if(locatorFrames.length&&typeof IntersectionObserver==='function'){
+    for(const frame of locatorFrames){
+      let ratio=0,timer,recorded=false;
+      const ready=()=>{try{return !!frame.contentWindow?.SuenosLocatorTracking;}catch{return false;}};
+      const readyForView=()=>!recorded&&ratio>=0.5&&frame.isConnected&&ready()&&canMeasureLocator();
+      const sync=()=>{
+        if(!readyForView()){clearTimeout(timer);timer=undefined;return;}
+        if(timer!==undefined)return;
+        timer=setTimeout(()=>{
+          timer=undefined;
+          if(!readyForView())return;
+          recorded=emitLocator('locator_visible',{locator_market:locationMarket(frame.src)});
+          if(recorded)observer.disconnect();
+        },2000);
+      };
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries){ratio=entry.isIntersecting?entry.intersectionRatio:0;sync();}
+      },{threshold:[0,0.5]});
+      observer.observe(frame);
+      frame.addEventListener('load',sync);
+      document.addEventListener('visibilitychange',sync);
+      document.addEventListener('suenos:consent-changed',sync);
+      window.addEventListener('storage',event=>{if(!event.key||locatorStorageKeys.includes(event.key))sync();});
+      if(typeof MutationObserver==='function')
+        new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+    }
   }
 
   document.querySelectorAll('[data-random-cocktails]').forEach(grid=>{

@@ -46,8 +46,9 @@ test('home and dedicated finder share an embed by market with geolocation and an
   }
   for (const path of ['es-mx/index.html','es-mx/encuentra-una-botella/index.html'])
     assert.match(read(path),/<iframe[^>]*allow="geolocation"[^>]*src="\/locator\/\?market=mx"/,path);
+  assert.match(read('assets/js/app.js'),/IntersectionObserver/);
   for (const path of ['assets/js/app.js','assets/js/analytics-diagnostics.js'])
-    assert.match(read(path),/iframe\[src\^="\/locator\/"\][\s\S]*?retailer_locator_view/,path);
+    assert.doesNotMatch(read(path),/(?:track|record)\('retailer_locator_view'/,path);
   const loc=read('locator/index.html');
   assert.match(loc,/id="count-label" role="status"/);
   assert.match(loc,/id="map-toggle" aria-controls="map" aria-expanded="false"/);
@@ -77,11 +78,12 @@ test('locator runtime switches modes, normalizes searches, shows useful empty st
     querySelectorAll:()=>typeChips,addEventListener(){},documentElement:{},createElement:node
   };
   let records=[store,par,franco,other,noDetails],refresh;
+  const tracked=[];
   const vm=await import('node:vm');
   vm.runInNewContext(script,{
     actionsFor,category,visibleStores,normalizeSearch:(await import('../../assets/js/locator-rules.js')).normalizeSearch,
     hasPin:(await import('../../assets/js/locator-rules.js')).hasPin,
-    document,window:{addEventListener(){}},location:{search:''},URLSearchParams,AbortSignal,
+    document,window:{addEventListener(){},SuenosLocatorTracking:{emit(name,params){tracked.push([name,params]);return true;}}},location:{search:''},URLSearchParams,AbortSignal,
     fetch:async()=>({ok:true,json:async()=>({stores:records})}),
     setInterval(fn){refresh=fn;},clearTimeout(){},setTimeout(){},
   });
@@ -93,7 +95,15 @@ test('locator runtime switches modes, normalizes searches, shows useful empty st
   for(const query of ['Salmon Arm, BC','Salmon Arm BC','V1E1E4','V1E 1E4']){
     q(query);assert.match(text(),/data-retailer-action="directions".*data-retailer-action="call"/);
   }
+  assert.equal(tracked.length,0);
+  get('search').events.keydown({key:'Enter',isTrusted:true,preventDefault(){}});
+  assert.deepEqual(tracked.map(e=>[e[0],e[1].result_count]),[['locator_search',undefined],['locator_results',1]]);
   q('nonexistent');
+  get('submit-search').events.click({isTrusted:false});
+  assert.equal(tracked.length,2);
+  get('submit-search').events.click({isTrusted:true});
+  assert.deepEqual(tracked.slice(2).map(e=>[e[0],e[1].result_count]),[['locator_search',undefined],['locator_no_results',0]]);
+  assert.doesNotMatch(JSON.stringify(tracked),/nonexistent|V1E/);
   assert.match(get('empty-message').textContent,/Try a nearby city/);
   assert.equal(get('clear-search').hidden,false);
   get('clear-search').events.click();
