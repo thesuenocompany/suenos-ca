@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {category,loadStockists,createStockistHandler,publicAccounts,renderDirectory,PUBLIC_ACCOUNT_COLUMNS} from '../lib/stockists.mjs';
+import {category,loadStockists,createStockistHandler,publicAccounts,publicMunicipality,renderDirectory,PUBLIC_ACCOUNT_COLUMNS} from '../lib/stockists.mjs';
 const template=readFileSync('en-ca/find-a-bottle/index.html','utf8');
 const record=(overrides={})=>({id:'test-retailer',name:'Synthetic Test Retailer',type:'Liquor Store',address:'1 Test Street',lat:48,lng:-123,city:'Test City',province:'BC',phone:'250-555-0100',website:'https://example.invalid',logo_url:null,status:'Listed',deleted_at:null,notes:'PRIVATE_SENTINEL',contact:'PRIVATE_SENTINEL',budget_total:777,...overrides});
 const response=(rows,total=rows.length)=>new Response(JSON.stringify(rows),{headers:{'Content-Range':`${rows.length?'0-'+(rows.length-1):'*'}/${total}`}});
@@ -42,6 +42,33 @@ test('pagination completes deterministically and incomplete/malformed/oversized 
   const stores=await loadStockists({url:'https://example.invalid',key:'public',fetcher:async(url)=>{const offset=Number(url.searchParams.get('offset'));calls++;return response(Array.from({length:offset?1:500},(_,i)=>record({id:`test-${offset+i}`})),501);}});
   assert.equal(stores.length,501);assert.equal(calls,2);
   for(const fetcher of [async()=>response([record()],501),async()=>response([record()],10001),async()=>new Response('{}'),async()=>new Response('private',{status:500}),async()=>response({unexpected:true})])await assert.rejects(loadStockists({url:'https://example.invalid',key:'public',fetcher}));
+});
+test('missing municipalities use explicit public B.C. address segments without mutating stored rows',()=>{
+  const row=record({city:null,province:null,address:'110-2700 Sample Road, Port Moody, B.C. V3H 1X1, Canada'});
+  assert.deepEqual(publicMunicipality(row),{city:'Port Moody',province:'BC'});
+  assert.deepEqual(publicMunicipality({...row,address:'8 Sample Road, New Westminster, British Columbia'}),{city:'New Westminster',province:'BC'});
+  assert.deepEqual(publicMunicipality({...row,city:'  Approved   City ',province:'British Columbia'}),{city:'Approved City',province:'BC'});
+  const stores=publicAccounts([row,record({id:'variant',city:'PORT MOODY',province:'BC'})]);
+  const html=renderDirectory(stores,'2026-12-14T00:00:00Z');
+  assert.equal((html.match(/<h3>/g)||[]).length,1);
+  assert.match(html,/<h3>Port Moody, BC<\/h3>/i);
+  assert.equal(row.city,null);
+  assert.equal(row.province,null);
+});
+test('ambiguous, mailing-only, conflicting province, and Mexico addresses never produce guessed B.C. municipalities',()=>{
+  for(const address of ['100 Sample Road Port Moody, BC V3H 1X1','100 Sample Road, Unit 2, BC V3H 1X1','PO Box 4, Port Moody, BC','100 Avenida Playa, Barra de Navidad, Jalisco, Mexico','Port Moody, BC','100 Sample Road, Port Moody, BC, other notes']) {
+    assert.deepEqual(publicMunicipality({address}),{city:'',province:''},address);
+  }
+  assert.deepEqual(publicMunicipality({address:'100 Sample Road, Port Moody, BC',province:'AB'}),{city:'',province:'AB'});
+  assert.deepEqual(publicMunicipality({address:'100 Avenida Playa, Barra de Navidad, Jalisco',city:'Barra de Navidad',province:'Jalisco'}),{city:'Barra de Navidad',province:'Jalisco'});
+});
+test('Canada finder redirects duplicate URLs before any stockist read and preserves campaign queries', async()=>{
+  const handler=createStockistHandler({template,load:async()=>{throw Error('Duplicate URLs must not load the feed');}});
+  for(const path of ['/en-ca/find-a-bottle','/en-ca/find-a-bottle/index.html']){
+    const result=await handler(req(`${path}?utm_source=guide`));
+    assert.equal(result.status,301);
+    assert.equal(result.headers.get('location'),'/en-ca/find-a-bottle/?utm_source=guide');
+  }
 });
 test('timeout, HEAD and unsupported methods behave safely',async()=>{
   await assert.rejects(loadStockists({url:'https://example.invalid',key:'public',timeout:5,fetcher:(_,options)=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(Error('timeout'))))}));
