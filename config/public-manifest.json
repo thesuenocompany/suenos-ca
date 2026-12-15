@@ -875,7 +875,7 @@
     },
     {
       "path": "en-ca/find-a-bottle/index.html",
-      "sha256": "75ef3e878be1e94d4f5dfca91d41fb06325ec0f57a5ae6ca78b3297f9e74d045"
+      "sha256": "bad0e93a383fbc993e76af97799577d7982bce1a182140e038e74fdcc13ea9a6"
     },
     {
       "path": "en-ca/how-its-made/index.html",
@@ -1019,7 +1019,7 @@
     },
     {
       "path": "locator/index.html",
-      "sha256": "0376e11bddf528a99498d71a073f791bb90d1f44d4625d0205980f16a0b01c5e"
+      "sha256": "69f9bb9e4300631490aebed6d77130fee143e61479c28b7cce9fcf5c948cd011"
     },
     {
       "path": "reposado-test.png",
@@ -1035,7 +1035,7 @@
     },
     {
       "path": "sitemap.xml",
-      "sha256": "447ed61983667ee749729609a6189658ba32bbe2d9c9dcea34cdf9c2d0942378"
+      "sha256": "56152fa00b3e46aaf1f8ac557978aea11ead6667f5d4372bff440edad164c4b5"
     },
     {
       "path": "where-next/index.html",
@@ -1047,7 +1047,7 @@
     },
     {
       "path": "assets/js/locator-rules.js",
-      "sha256": "eca519ee58b99485d8c14e117ca79718514f269445f0d24a5dabbd4eca2a8e2e"
+      "sha256": "5fca16120d56dc1c28004695805a0709c02a49ea671902402b4f3e8aaccb1a23"
     },
     {
       "path": "en-ca/tequila-guide/index.html",

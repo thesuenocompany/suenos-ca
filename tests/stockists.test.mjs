@@ -28,7 +28,7 @@ test('source failure never reuses successful retailer data and differs from an e
 });
 test('crawler receives escaped retailer HTML without executing JavaScript; missing coordinates still appear in directory',async()=>{
   const handler=createStockistHandler({template,now:()=>new Date('2026-11-17T12:00:00Z'),load:async()=>publicAccounts([record({name:'<script>bad()</script>',lat:null,lng:null,website:'javascript:alert(1)'}),record({id:'bar',name:'Test Bar',type:'Restaurant'})])});
-  const r=await handler(req());const html=await r.text();assert.equal(r.status,200);assert.match(html,/&lt;script&gt;bad\(\)&lt;\/script&gt;/);assert.ok(!html.includes('javascript:alert'));assert.match(html,/<h3>Test City, BC<\/h3>/);assert.equal((html.match(/Confirm stock or menu availability/g)||[]).length,1);assert.match(html,/2026-11-17T12:00:00.000Z/);assert.match(html,/href="https:\/\/suenos.ca\/en-ca\/find-a-bottle\/" rel="canonical"/);assert.match(html,/iframe[^>]*src="\/locator\/"/);assert.ok(!html.includes('<h4>Test Bar</h4>'));
+  const r=await handler(req());const html=await r.text();assert.equal(r.status,200);assert.match(html,/&lt;script&gt;bad\(\)&lt;\/script&gt;/);assert.ok(!html.includes('javascript:alert'));assert.match(html,/<h3[^>]*>Test City, BC<\/h3>/);assert.equal((html.match(/Confirm stock or menu availability/g)||[]).length,1);assert.match(html,/2026-11-17T12:00:00.000Z/);assert.match(html,/href="https:\/\/suenos.ca\/en-ca\/find-a-bottle\/" rel="canonical"/);assert.match(html,/iframe[^>]*src="\/locator\/"/);assert.ok(!html.includes('<h4>Test Bar</h4>'));
   assert.deepEqual((await (await handler(req('/api/public-stockists'))).json()).stores.map(s=>s.id).sort(),['bar','test-retailer']);
 });
 test('public projection strips private fields and unsafe URLs, rejects unknown identity/status',()=>{
@@ -50,8 +50,8 @@ test('missing municipalities use explicit public B.C. address segments without m
   assert.deepEqual(publicMunicipality({...row,city:'  Approved   City ',province:'British Columbia'}),{city:'Approved City',province:'BC'});
   const stores=publicAccounts([row,record({id:'variant',city:'PORT MOODY',province:'BC'})]);
   const html=renderDirectory(stores,'2026-12-14T00:00:00Z');
-  assert.equal((html.match(/<h3>/g)||[]).length,1);
-  assert.match(html,/<h3>Port Moody, BC<\/h3>/i);
+  assert.equal((html.match(/<h3\b/g)||[]).length,1);
+  assert.match(html,/<h3[^>]*>Port Moody, BC<\/h3>/i);
   assert.equal(row.city,null);
   assert.equal(row.province,null);
 });
@@ -112,4 +112,17 @@ test('public presentation corrects exact stockists without changing status or ad
   assert.equal(byId(rows[5].id),undefined);
   assert.equal(category(byId(rows[6].id)), 'hospitality');
   assert.equal(rows[0].type,'Bar');
+});
+
+test('city shortcuts open unique readable locations, withholding Mill Bay only from shopper-facing results', async()=>{
+  const millBay=record({id:'wamxcvfm',name:'BCLIQUOR Mill Bay',address:'270-2720 Mill Bay Rd, Mill Bay, BC V8H 1H9',city:'Mill Bay'});
+  const other=record({id:'other-bay-retailer',name:'Separate Retailer',address:'140 Example Rd, Mill Bay, BC V8H 1H9',city:'Mill Bay'});
+  const stores=publicAccounts([millBay,other,record()]);
+  const html=renderDirectory(stores,'2026-12-15T00:00:00Z');
+  assert.ok(!html.includes('BCLIQUOR Mill Bay'));
+  assert.match(html,/Separate Retailer/);
+  assert.match(html,/href="#retail-city-mill-bay-bc"/);
+  assert.match(html,/<h3 id="retail-city-mill-bay-bc"/);
+  assert.equal((html.match(/id="retail-city-mill-bay-bc"/g)||[]).length,1);
+  assert.ok(stores.some(store=>store.id==='wamxcvfm'),'QA feed still carries the unconfirmed record');
 });
