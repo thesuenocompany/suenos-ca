@@ -63,7 +63,13 @@ export function matchesSearch(store, query) {
     .replace(postal, value => compact(value));
   return q.split(' ').every(word => field.includes(word));
 }
+// Mill Bay's order is known, but shelf availability was not confirmed.
+// Keep this location off consumer finders until the store verifies stock.
+// Do not modify the CRM, reservations, or the feed used for directory QA.
+function onPublicStockHold(store) {
+  return store.id === 'wamxcvfm';
+}
 export function visibleStores(stores, {country='ca', type='retail', query=''} = {}) {
-  return stores.filter(store => countryFor(store) === country && category(store) === type &&
+  return stores.filter(store => !onPublicStockHold(store) && countryFor(store) === country && category(store) === type &&
     Object.values(actionsFor(store)).some(Boolean) && matchesSearch(store, query));
 }
